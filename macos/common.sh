@@ -233,6 +233,26 @@ bat_refresh_theme_cache() {
     fi
 }
 
+# --- reminders -------------------------------------------------------------
+
+# ssh_reminder
+#
+# ~/.ssh/config is private (hosts, users, keys), so no installer writes to it.
+# What we can do is remind: `ssh -G` prints the settings a host would get,
+# without connecting and without showing the file. While ServerAliveInterval
+# is 0 (ssh's default), a session to a machine that gets switched off hangs
+# the terminal for good -- docs/SSH.md says which lines fix it and where.
+ssh_reminder() {
+    local alive
+    command -v ssh >/dev/null 2>&1 || return 0
+    alive="$(ssh -G localhost 2>/dev/null | awk '$1 == "serveraliveinterval" { print $2 }')" || return 0
+    [[ "$alive" == 0 ]] || return 0
+    echo
+    warn "do not forget your SSH settings! (by hand - no installer touches ~/.ssh/config)"
+    warn "  right now a session hangs for good when the other side goes away."
+    warn "  what to add, and where:  $1"
+}
+
 # --- Homebrew --------------------------------------------------------------
 
 need_brew() {

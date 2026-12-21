@@ -24,6 +24,10 @@ everywhere.
   `keys` prints the full cheatsheet of commands and hotkeys
 
 See **[docs/PARITY.md](docs/PARITY.md)** for exactly what's wired on each platform.
+**SSH is a manual step:** no installer touches `~/.ssh/config` (it is
+private). [docs/SSH.md](docs/SSH.md) says what to add by hand so a session to
+a switched-off machine does not freeze the terminal; the installers remind you.
+
 Planned work (SSH config, Raspberry Pi) lives in
 **[docs/PLAN.md](docs/PLAN.md)**.
 

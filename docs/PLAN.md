@@ -315,7 +315,10 @@ nushell / pwsh everywhere (rejected: new language / foreign on Unix).
    - Reconcile git aliases to `gs`/`gd`/`gl`.
    - (If Alacritty after all: `[window] option_as_alt = "Both"`, same reason.)
    - Add `macos/install.sh` (brew-based, same component model).
-4. **SSH config (design + manual how-to doc; NOT auto-installed).** Wanted,
+4. **SSH config (design + manual how-to doc; NOT auto-installed).** Started
+   2026-12-21: `docs/SSH.md` covers the hang on a dead host (ServerAlive*,
+   the `Enter ~ .` escape, ConnectTimeout) and the Ubuntu / macOS installers
+   print a reminder; the rest below is still to talk through. Wanted,
    but talk it through with the owner in detail first (what exactly, how)
    before writing anything. Cover:
    autoconnect (ControlMaster multiplexing), auto-disconnect on dead links

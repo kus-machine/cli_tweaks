@@ -86,3 +86,4 @@ if [[ $do_wezterm   -eq 1 ]]; then "$ROOT_DIR/scripts/install-default-terminal.s
 echo
 info "done. manifest: $MANIFEST"
 echo "   revert with: $ROOT_DIR/uninstall.sh --configs   (or --full)"
+ssh_reminder "$(cd "$ROOT_DIR/.." && pwd)/docs/SSH.md"

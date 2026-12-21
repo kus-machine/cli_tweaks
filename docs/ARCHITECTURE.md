@@ -9,6 +9,7 @@ cli_tweaks/
 ├── docs/
 │   ├── PLAN.md              # roadmap, status, decisions, next steps
 │   ├── PARITY.md            # canonical feature matrix across platforms
+│   ├── SSH.md               # ssh client settings to apply BY HAND (never installed)
 │   └── ARCHITECTURE.md      # this file
 ├── shared/                  # portable, platform-agnostic configs (single source)
 │   ├── wezterm.lua          # terminal with tabs + panes — Windows, Ubuntu, macOS

@@ -66,7 +66,11 @@ or harness default that says otherwise.
    separate "default terminal" flag) (+ `shell` on Windows for pwsh7, `blesh` on
    Ubuntu — Windows/macOS get inline autosuggestions from
    PSReadLine/zsh-autosuggestions and need no component).
-   SSH is a planned, separate, manual step — not auto-installed.
+   SSH is a separate, manual step — never auto-installed: `~/.ssh/config` is
+   private, so no installer reads or writes it. `docs/SSH.md` is the generic
+   how-to (no host names in it, ever); `ssh_reminder` in both `common.sh`
+   files prints a "do not forget" line at the end of an install while
+   `ssh -G` still reports `ServerAliveInterval 0`. Windows has no reminder yet.
 6a. **`legacy/` is parked, not maintained.** Ubuntu offered Alacritty (+ tmux
    for tabs) as a second terminal until 2026-10-18; the owner dropped it as
    double work and parked it in `legacy/alacritty/` to maybe try again. Do not

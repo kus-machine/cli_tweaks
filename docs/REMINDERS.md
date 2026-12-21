@@ -93,4 +93,8 @@ Left over:_
    Claude Code should work in WezTerm as it does on the Mac (WezTerm's own
    doing, nothing in `wezterm.lua`) — if it does not, note it in CLAUDE.md.
    `Ubuntu24/configs/.tmux.conf` did NOT get the `extended-keys` lines.
-
+5. **SSH reminder, the other machines.** `docs/SSH.md` + `ssh_reminder` were
+   added on the Mac. Ubuntu's copy (in `scripts/common.sh`, called at the end
+   of `install.sh`) is untested there; `windows/install.ps1` has no reminder
+   yet. And apply docs/SSH.md by hand on the Windows box (the Ubuntu machines
+   reportedly have it already).

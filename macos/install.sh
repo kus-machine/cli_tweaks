@@ -192,3 +192,4 @@ if [[ $do_wezterm  -eq 1 ]]; then install_wezterm;  fi
 echo
 info "done. manifest: $MANIFEST"
 echo "   revert with: $ROOT_DIR/uninstall.sh --configs   (or --full)"
+ssh_reminder "$REPO_ROOT/docs/SSH.md"
