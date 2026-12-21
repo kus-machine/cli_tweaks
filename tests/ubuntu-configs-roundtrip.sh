@@ -66,6 +66,8 @@ same "$HOME/.bash_aliases"                 "$C/.bash_aliases"      ".bash_aliase
 same "$HOME/.tmux.conf"                    "$C/.tmux.conf"         ".tmux.conf deployed"
 same "$HOME/.blerc"                        "$C/.blerc"             ".blerc deployed"
 same "$HOME/.config/cli_tweaks/lesskey"    "$REPO/shared/lesskey"  "lesskey deployed"
+same "$HOME/.config/cli_tweaks/remote/sshp"         "$REPO/remote/sshp"         "sshp deployed"
+same "$HOME/.config/cli_tweaks/remote/profile.bash" "$REPO/remote/profile.bash" "remote profile deployed"
 P="$HOME/.local/state/cli_tweaks/pristine"
 same "$P/.bashrc"       "$T/orig.bashrc"       "pristine .bashrc is the user's, not ours (2nd run did not recapture)"
 same "$P/.bash_aliases" "$T/orig.bash_aliases" "pristine .bash_aliases is the old .bak"

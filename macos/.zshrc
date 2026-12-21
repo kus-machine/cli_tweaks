@@ -365,6 +365,18 @@ tn() {
     tmux new -s "s$(date +%H%M%S)"
 }
 
+# sshp HOST -- ssh that brings the macros, keys and an "ssh HOST" prompt along
+# for that one session; nothing is installed over there. Same arguments as ssh.
+sshp() {
+    local script=${XDG_CONFIG_HOME:-$HOME/.config}/cli_tweaks/remote/sshp
+    if [[ ! -f $script ]]; then
+        echo "sshp: $script is missing (run install.sh --configs)"
+        return 1
+    fi
+    bash "$script" "$@"
+}
+compdef sshp=ssh        # Tab: the same hosts and options as ssh
+
 # ---------------------------------------------------------------------------
 # Prompt, smart cd, less
 # ---------------------------------------------------------------------------

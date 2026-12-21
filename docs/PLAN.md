@@ -325,7 +325,14 @@ nushell / pwsh everywhere (rejected: new language / foreign on Unix).
    (ServerAlive*), agent forwarding scoped to trusted hosts, and "connect by
    last octet" subnet macros. Ship a doc explaining how to apply it and edit the
    macros by hand — do not wire it into any installer.
-5. **Raspberry Pi / remote profile.** Same: design conversation first.
+5. **Raspberry Pi / remote profile.** Designed 2026-12-22: one light
+   profile (`remote/profile.bash`), two ways to deliver it. (a) For one
+   session, nothing left behind: `sshp HOST` (deployed by `--configs` on Ubuntu + macOS) -- prototype,
+   tested against a Debian 12 container over real ssh, NOT yet on a Pi.
+   (b) To keep, for the devkits: `sshp --install HOST` / `--uninstall`, with
+   apt packages behind a separate flag -- not started; try (a) first.
+   Rejected: `RemoteCommand` in `~/.ssh/config` (clashes with
+   `ssh HOST CMD`). Original wish:
    Lightweight bash (fuzzy + macros, optional
    starship), no GUI/fonts; a way to push it over SSH. Validate on real hardware.
 6. **Consider `shared/tmux.conf`** (merge the two near-identical copies).

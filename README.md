@@ -28,7 +28,11 @@ See **[docs/PARITY.md](docs/PARITY.md)** for exactly what's wired on each platfo
 private). [docs/SSH.md](docs/SSH.md) says what to add by hand so a session to
 a switched-off machine does not freeze the terminal; the installers remind you.
 
-Planned work (SSH config, Raspberry Pi) lives in
+**Raspberry Pi and other remote machines:** `sshp HOST` instead of
+`ssh HOST` brings the prompt, macros and keys along for that session and
+installs nothing there (`install.sh --configs` puts it in place; prototype; type `keys` once connected).
+
+Planned work (SSH config, a permanent profile for the devkits) lives in
 **[docs/PLAN.md](docs/PLAN.md)**.
 
 ## Quickstart

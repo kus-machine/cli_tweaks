@@ -121,6 +121,26 @@ tn() {
     tmux new -s "s$(date +%H%M%S)"
 }
 
+# sshp HOST -- ssh that brings the macros, keys and an "ssh HOST" prompt along
+# for that one session; nothing is installed over there. Same arguments as ssh.
+sshp() {
+    local script=${XDG_CONFIG_HOME:-$HOME/.config}/cli_tweaks/remote/sshp
+    if [[ ! -f $script ]]; then
+        echo "sshp: $script is missing (run install.sh --configs)"
+        return 1
+    fi
+    bash "$script" "$@"
+}
+# Tab: the hosts of ~/.ssh/config and known_hosts, like ssh. Not ssh's own
+# completion: loading that one here would undo fzf's hook on `ssh`.
+if declare -F _known_hosts_real >/dev/null; then
+    __cli_tweaks_sshp_complete() {
+        COMPREPLY=()
+        _known_hosts_real -a -- "${COMP_WORDS[COMP_CWORD]}"
+    }
+    complete -F __cli_tweaks_sshp_complete sshp
+fi
+
 
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
@@ -376,6 +396,7 @@ z PART  ·  zi PART	jump to a visited folder by part of its name
 gs  gd  gl	git status · git diff · git log graph
 t  tls  ta	tmux · list sessions · attach to the first one
 tn  tk	new tmux session · kill session (asks outside tmux)
+sshp HOST	ssh with these macros and keys there, nothing installed
 top  htop	btop system monitor
 c	clear the screen
 

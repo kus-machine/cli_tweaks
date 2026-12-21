@@ -34,6 +34,7 @@ mkdir -p "$TRY/zdotdir" "$TRY/config/cli_tweaks" "$TRY/config/bat/themes" "$TRY/
 ln -s "$HERE/.zshrc"             "$TRY/zdotdir/.zshrc"
 ln -s "$HERE/keys.txt"           "$TRY/config/cli_tweaks/keys.txt"
 ln -s "$REPO/shared/lesskey"     "$TRY/config/cli_tweaks/lesskey"
+ln -s "$REPO/remote"             "$TRY/config/cli_tweaks/remote"
 for theme in "$REPO"/shared/bat/themes/*.tmTheme; do
     ln -s "$theme" "$TRY/config/bat/themes/$(basename "$theme")"
 done

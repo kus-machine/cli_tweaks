@@ -145,6 +145,9 @@ install_configs() {
     deploy_file "$ROOT_DIR/keys.txt"        "$HOME/.config/cli_tweaks/keys.txt"
     # less's keys on the Ukrainian layout; .zshrc points $LESSKEYIN at it.
     deploy_file "$REPO_ROOT/shared/lesskey" "$HOME/.config/cli_tweaks/lesskey"
+    # sshp: ssh that brings a light profile along for one session (remote/).
+    deploy_file "$REPO_ROOT/remote/sshp"          "$HOME/.config/cli_tweaks/remote/sshp"
+    deploy_file "$REPO_ROOT/remote/profile.bash"  "$HOME/.config/cli_tweaks/remote/profile.bash"
 
     # bat colour themes (shared/bat/themes, see the README there):
     # tokyonight_night is the default -- BAT_THEME in .zshrc -- and synthwave84

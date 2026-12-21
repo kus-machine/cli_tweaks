@@ -21,6 +21,9 @@ cli_tweaks/
 │   ├── uninstall.sh         # manifest-driven revert (--configs / --full)
 │   ├── scripts/*.sh         # one installer per component + common.sh
 │   └── configs/             # .bashrc, .bash_aliases, .blerc, .tmux.conf
+├── remote/                  # light bash profile for ssh targets (Raspberry Pi)
+│   ├── sshp                 # ssh + the profile, for one session; writes nothing there
+│   └── profile.bash         # the profile itself: one self-contained file
 ├── macos/                   # macOS (zsh + Homebrew)
 │   ├── .zshrc, .tmux.conf   # the shell config (aliases, keys, banner in one file)
 │   ├── keys.txt             # the `keys` / Ctrl+B ? cheatsheet
@@ -38,7 +41,7 @@ cli_tweaks/
     └── Microsoft.PowerShell_profile.ps1
 ```
 
-Planned-but-not-yet-built pieces (SSH config, Raspberry Pi / remote profile)
+Planned-but-not-yet-built pieces (SSH config, a permanent remote profile)
 are tracked in [PLAN.md](PLAN.md), not present in the tree yet.
 
 ## Design principles

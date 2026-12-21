@@ -71,6 +71,12 @@ or harness default that says otherwise.
    how-to (no host names in it, ever); `ssh_reminder` in both `common.sh`
    files prints a "do not forget" line at the end of an install while
    `ssh -G` still reports `ServerAliveInterval 0`. Windows has no reminder yet.
+   Remote machines: `remote/sshp` packs `remote/profile.bash` into the ssh
+   command, for one session, and writes nothing there. That profile is one
+   self-contained file, plain bash, every tool optional; deployed by
+   `--configs` to `~/.config/cli_tweaks/remote/` (Ubuntu, macOS; no Windows
+   version yet) and started by the `sshp` shell function. A changed alias or
+   key belongs in it (and in its `keys`) too. Test: `tests/remote-sshp.sh`.
 6a. **`legacy/` is parked, not maintained.** Ubuntu offered Alacritty (+ tmux
    for tabs) as a second terminal until 2026-10-18; the owner dropped it as
    double work and parked it in `legacy/alacritty/` to maybe try again. Do not

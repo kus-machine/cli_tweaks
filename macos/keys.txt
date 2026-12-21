@@ -12,6 +12,7 @@ z PART  ·  zi PART	jump to a visited folder by part of its name
 gs  gd  gl	git status · git diff · git log graph
 t  tls  ta	tmux · list sessions · attach to the first one
 tn  tk	new tmux session · kill session (asks outside tmux)
+sshp HOST	ssh with these macros and keys there, nothing installed
 top  htop	btop system monitor
 c	clear the screen
 

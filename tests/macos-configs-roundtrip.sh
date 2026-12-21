@@ -64,6 +64,8 @@ same "$HOME/.zshrc"                        "$M/.zshrc"             ".zshrc deplo
 same "$HOME/.tmux.conf"                    "$M/.tmux.conf"         ".tmux.conf deployed"
 same "$HOME/.config/cli_tweaks/keys.txt"   "$M/keys.txt"           "keys.txt deployed"
 same "$HOME/.config/cli_tweaks/lesskey"    "$REPO/shared/lesskey"  "lesskey deployed"
+same "$HOME/.config/cli_tweaks/remote/sshp"         "$REPO/remote/sshp"         "sshp deployed"
+same "$HOME/.config/cli_tweaks/remote/profile.bash" "$REPO/remote/profile.bash" "remote profile deployed"
 same "$HOME/.config/bat/themes/tokyonight_night.tmTheme" \
      "$REPO/shared/bat/themes/tokyonight_night.tmTheme"            "bat theme deployed"
 P="$HOME/.local/state/cli_tweaks/pristine"

@@ -50,6 +50,7 @@ jobs:
         run: |
           shellcheck -x --severity=warning Ubuntu24/install.sh Ubuntu24/uninstall.sh Ubuntu24/scripts/*.sh tests/*.sh
           shellcheck -x --severity=warning macos/install.sh macos/uninstall.sh macos/common.sh macos/try.sh
+          shellcheck --severity=warning remote/sshp
 
       - name: shellcheck - bash configs
         # SC1090: `source` of a computed path (ble.sh, ~/.bashrc.local) is on
@@ -60,10 +61,11 @@ jobs:
           shellcheck -s bash --severity=warning -e SC1090,SC2033 \
               Ubuntu24/configs/.bashrc Ubuntu24/configs/.bash_aliases
           shellcheck -s bash --severity=warning -e SC2054,SC2154 Ubuntu24/configs/.blerc
+          shellcheck -s bash --severity=warning -e SC1090,SC1091,SC2033 remote/profile.bash
 
       - name: bash / zsh syntax
         run: |
-          for f in Ubuntu24/configs/.bashrc Ubuntu24/configs/.bash_aliases Ubuntu24/configs/.blerc; do
+          for f in Ubuntu24/configs/.bashrc Ubuntu24/configs/.bash_aliases Ubuntu24/configs/.blerc remote/profile.bash; do
               bash -n "$f"
           done
           zsh -n macos/.zshrc
@@ -101,6 +103,9 @@ jobs:
       - name: Ubuntu install/uninstall round trip
         run: tests/ubuntu-configs-roundtrip.sh
 
+      - name: remote/sshp (fake ssh)
+        run: tests/remote-sshp.sh
+
   macos:
     runs-on: macos-latest
     steps:
@@ -111,7 +116,7 @@ jobs:
         # Homebrew bash: 3.2.
         run: |
           /bin/bash --version | head -n 1
-          for f in macos/install.sh macos/uninstall.sh macos/common.sh macos/try.sh tests/macos-configs-roundtrip.sh; do
+          for f in macos/install.sh macos/uninstall.sh macos/common.sh macos/try.sh tests/macos-configs-roundtrip.sh remote/sshp; do
               /bin/bash -n "$f"
           done
           zsh -n macos/.zshrc
@@ -119,6 +124,9 @@ jobs:
 
       - name: macOS install/uninstall round trip
         run: /bin/bash tests/macos-configs-roundtrip.sh
+
+      - name: remote/sshp (fake ssh)
+        run: /bin/bash tests/remote-sshp.sh
 
   windows:
     runs-on: windows-latest

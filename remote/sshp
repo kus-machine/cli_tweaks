@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# ---------------------------------------------------------------------------
+# cli_tweaks - ssh with the light profile, leaving nothing on the other side.
+#
+#   remote/sshp HOST                  like `ssh HOST`, plus remote/profile.bash
+#   remote/sshp -p 2222 -J jump HOST  every ssh option works as usual
+#   remote/sshp HOST uptime           with a command: exactly plain ssh
+#
+# How: the profile is packed (gzip + base64) into the command that ssh runs, and
+# the remote bash reads it from a pipe:
+#     bash --rcfile <(unpack) -i
+# One connection, so one password prompt; no file over there, no root, and
+# your ~/.ssh/config is only read by ssh itself, as always. The packed text is
+# briefly visible in the other machine's process list: never put a secret in
+# profile.bash.
+#
+# No bash or gzip over there: you get its normal shell, and a line saying so.
+# ---------------------------------------------------------------------------
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() { echo "Usage: sshp [ssh options] HOST      (HOST CMD ... = plain ssh)"; }
+case "${1-}" in
+    ''|-h|--help) usage; exit 0 ;;
+esac
+
+# Is there a remote command after the host? Then this is not an interactive
+# session (or not ours to change). ssh takes options after the host too.
+want_value=0 only_words=0 words=0 host=''
+for arg in "$@"; do
+    if (( want_value )); then want_value=0; continue; fi
+    if (( ! only_words )); then
+        case "$arg" in
+            --) only_words=1; continue ;;
+            -[GVNTfsWOQ]*) exec ssh "$@" ;;       # no interactive shell asked for
+            -?*)
+                # The options that take a value. Alone (-p 22) the value is the
+                # next word; glued (-p22, -vp22) it is not.
+                rest="${arg#-}"
+                while [[ $rest ]]; do
+                    if [[ ${rest:0:1} == [BbcDEeFIiJLlmoPpRSw] ]]; then
+                        [[ ${#rest} -gt 1 ]] || want_value=1
+                        break
+                    fi
+                    rest="${rest:1}"
+                done
+                continue ;;
+        esac
+    fi
+    words=$((words + 1))
+    if (( words == 2 )); then exec ssh "$@"; fi
+    host="${arg#ssh://}"; host="${host##*@}"; host="${host%/}"
+done
+
+payload="$(gzip -9 -c "$HERE/profile.bash" | base64 | tr -d '\r\n')"
+
+# What ssh does not pass on by itself, and the profile wants to know.
+vars=""
+case "${COLORTERM-}" in truecolor|24bit) vars="COLORTERM=$COLORTERM " ;; esac
+if [[ ${TERM_PROGRAM-} == WezTerm && -z ${TMUX-} ]]; then vars="${vars}CLI_TWEAKS_TERM=WezTerm "; fi
+
+# The name you typed, for the prompt's badge. It ends up inside a shell command:
+# only plain host characters get through.
+if [[ $host && $host != *[!A-Za-z0-9._:-]* ]]; then vars="${vars}CLI_TWEAKS_HOST=$host "; fi
+
+# `sh -c '...'` because the login shell there may be fish or zsh. Mind the
+# quotes: nothing inside may contain a single quote (base64 never does).
+remote="exec sh -c '"
+remote+='if command -v bash >/dev/null && command -v gzip >/dev/null && command -v base64 >/dev/null; then '
+remote+="exec env ${vars}bash -c \"exec bash --rcfile <(printf %s $payload | base64 -d | gzip -dc) -i\"; "
+remote+='else echo "sshp: no bash / gzip / base64 on this machine, plain shell" >&2; exec "${SHELL:-/bin/sh}" -l; fi'
+remote+="'"
+
+exec ssh -t "$@" "$remote"

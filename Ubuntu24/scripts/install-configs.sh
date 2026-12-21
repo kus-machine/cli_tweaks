@@ -14,6 +14,9 @@ deploy_file "$ROOT_DIR/configs/.tmux.conf"    "$HOME/.tmux.conf"
 deploy_file "$ROOT_DIR/configs/.blerc"        "$HOME/.blerc"
 # less's keys on the Ukrainian layout; .bashrc points $LESSKEYIN at it.
 deploy_file "$REPO_ROOT/shared/lesskey"       "$HOME/.config/cli_tweaks/lesskey"
+# sshp: ssh that brings a light profile along for one session (remote/).
+deploy_file "$REPO_ROOT/remote/sshp"          "$HOME/.config/cli_tweaks/remote/sshp"
+deploy_file "$REPO_ROOT/remote/profile.bash"  "$HOME/.config/cli_tweaks/remote/profile.bash"
 
 # bat colour themes (shared/bat/themes, see the README there):
 # tokyonight_night is the default -- BAT_THEME in .bashrc -- and synthwave84

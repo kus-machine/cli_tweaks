@@ -24,6 +24,7 @@ Legend: ✅ done · 🟡 partial / drifted · 📝 planned · 🚫 not applicabl
 | git shortcuts         | `gs` `gd` `gl`                       | ✅       | ✅ gs/gd/gl | ✅ (`gl` alias removed, checked 2026-10-12) |
 | System monitor        | **btop** (`top`/`htop`)             | ✅       | ✅ (2026-12-21) | ✅ (btop4win)   |
 | Multiplexer           | **tmux** (`t`/`ta`/`tk`/`tn`)       | ✅ (WezTerm: its own tabs/panes, tmux keys; tmux still there) | ✅ tmux; WezTerm tabs/panes (Cmd+Alt+arrows) | ✅ WezTerm tabs/panes, tmux keys (no detach) |
+| Remote machines       | `sshp HOST` — ssh + a light profile for one session (`remote/`) | 🟡 checked in a container | 🟡 checked, not on a Pi | ❌ |
 | Copy to clipboard     | tmux copy-pipe + `Alt+W` on the line | ✅ xclip | ✅ WezTerm: select = copy, Cmd+C/V; `Alt+W`; 🟡 tmux pbcopy not eyeballed | ✅ WezTerm: select = copy, Ctrl+C/V, Ctrl+B y (no Alt+W) |
 | Word-jump keys        | Alt/Ctrl + arrows                    | ✅       | ✅ **Alt+← →** (not Ctrl: Mission Control) | ✅       |
 | Word-delete keys      | Ctrl/Alt+Backspace ⌫word, Ctrl+Del word⌦ | ✅ ble.sh + readline fallback | ✅ Alt+Backspace, Alt+Delete | ✅ PSReadLine, pinned |
@@ -86,8 +87,11 @@ back the same files (checksums) and the same manifest. `--full` was read as
 `--dry-run` only (it would take WezTerm itself). WezTerm itself eyeballed by
 the owner the same day; the branch was then merged into `main`.
 
-SSH config and a Raspberry Pi / remote profile are planned separately — see
-[PLAN.md](PLAN.md).
+SSH config is planned separately — see [PLAN.md](PLAN.md). Remote machines get
+`sshp HOST` (🟡 prototype): the aliases, prompt and keys of this table in
+plain bash, for that session only. Gaps: no grey suggestions and no highlighted
+Tab menu (both are ble.sh; Tab / Shift+Tab walk the choices on the line
+instead), no `Alt+W`, no Ukrainian `less` keys. No Windows version of `sshp`.
 
 Inline autosuggestions landed on Ubuntu on 2026-07-28 via **ble.sh**
 (`./install.sh --blesh`), which is the only way to get them in bash — readline
