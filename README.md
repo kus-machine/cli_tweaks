@@ -21,10 +21,10 @@ everywhere.
   dir), `gs`/`gd`/`gl` (git), `z` (zoxide),
   `top`/`htop` → btop, tmux helpers `t`/`ta`/`tk`/`tn` (Linux/macOS)
 - **Startup banner:** a new terminal shows an ASCII cat with the key macros;
-  `keys` prints the full cheatsheet of commands and hotkeys (Ubuntu + Windows)
+  `keys` prints the full cheatsheet of commands and hotkeys
 
 See **[docs/PARITY.md](docs/PARITY.md)** for exactly what's wired on each platform.
-Planned work (macOS parity, SSH config, Raspberry Pi) lives in
+Planned work (SSH config, Raspberry Pi) lives in
 **[docs/PLAN.md](docs/PLAN.md)**.
 
 ## Quickstart
@@ -33,7 +33,7 @@ Planned work (macOS parity, SSH config, Raspberry Pi) lives in
 |----------|----------------|
 | **Linux (Ubuntu 24)** | `cd Ubuntu24 && ./install.sh --all` |
 | **Windows 11** | `cd windows; ./install.ps1 -All`  *(PowerShell 7 + tools + WezTerm; branch `wezterm_dev`, not run end-to-end yet)* |
-| **macOS** | 📝 planned — see [docs/PLAN.md](docs/PLAN.md) |
+| **macOS** | `macos/try.sh` to try it without installing, then `macos/install.sh --all` — see [macos/README.md](macos/README.md) |
 
 Each installer is componentised — install only what you want. Linux example:
 

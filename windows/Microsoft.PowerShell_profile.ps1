@@ -343,20 +343,6 @@ if (-not [Console]::IsOutputRedirected) {
 __ct_mark 'F1 (tldr)'
 
 # ---------------------------------------------------------------------------
-# alert  --  Windows notification when a long command finishes (Ubuntu twin)
-# ---------------------------------------------------------------------------
-#   sleep 5; alert          git pull; alert
-# Title "done" or "failed", the command as the text. Sent to the terminal as
-# OSC 777 -- WezTerm turns it into a Windows toast. $? must be read first.
-function global:alert {
-    $ok   = $?
-    $code = $global:LASTEXITCODE
-    $cmd  = ($MyInvocation.Line -replace '[;|&]\s*alert\s*$', '').Trim()
-    $title = if ($ok) { 'done' } else { "failed$(if ($code) { " (exit $code)" })" }
-    [Console]::Write("$([char]27)]777;notify;$title;$cmd$([char]7)")
-}
-
-# ---------------------------------------------------------------------------
 # keys  --  the full cheatsheet (Ubuntu twin), read from
 # ~\.config\cli_tweaks\keys.txt (repo: windows/keys.txt).
 # Format: "# Heading", "keys<TAB>what it does", "<TAB>more text".

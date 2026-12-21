@@ -1,12 +1,13 @@
 -- ============================================================================
--- cli_tweaks -- WezTerm config (Windows + Ubuntu)
+-- cli_tweaks -- WezTerm config (Windows + Ubuntu + macOS)
 -- ----------------------------------------------------------------------------
 -- Deployed to ~/.config/wezterm/wezterm.lua by
 --   windows/install.ps1 -WezTerm        (Windows: the only terminal)
 --   Ubuntu24/install.sh --wezterm       (Ubuntu: the only terminal since
 --                                        2026-10-18; Alacritty is legacy/)
+--   macos/install.sh --wezterm          (macOS; Terminal.app stays as it is)
 -- Saved -> WezTerm reloads it by itself (no restart needed).
--- The few OS differences are under `if IS_WINDOWS` -- keep them few.
+-- The few OS differences are under `if IS_WINDOWS` / `IS_MACOS` -- keep them few.
 --
 -- WezTerm replaces Alacritty + tmux: tabs and panes are built in, and the
 -- keys mirror Ubuntu's tmux setup (Ubuntu24/configs/.tmux.conf). On Ubuntu
@@ -25,7 +26,7 @@
 -- Cheat sheet: Ctrl+B ?  or  `keys`. KEEP BOTH IN SYNC when a binding here
 -- changes: Windows -- windows/keys.txt (deployed to
 -- ~\.config\cli_tweaks\keys.txt); Ubuntu -- the WEZTERM section of `keys`
--- in Ubuntu24/configs/.bash_aliases.
+-- in Ubuntu24/configs/.bash_aliases; macOS -- macos/keys.txt.
 -- ============================================================================
 
 local wezterm = require 'wezterm'
@@ -33,6 +34,7 @@ local act = wezterm.action
 local config = wezterm.config_builder()
 
 local IS_WINDOWS = wezterm.target_triple:find('windows') ~= nil
+local IS_MACOS = wezterm.target_triple:find('darwin') ~= nil
 
 -- ===========================================================================
 -- Shell
@@ -64,11 +66,29 @@ else
   -- sends the prompt/output marks it would have sent (OSC 133) through
   -- ble.sh's own hooks instead. The cwd WezTerm reads from /proc.
   config.set_environment_variables = { WEZTERM_SHELL_SKIP_ALL = '1' }
-  config.launch_menu = {
-    { label = 'bash (cli_tweaks)',  args = { 'bash', '-l' } },
-    { label = 'tmux (session main)', args = { 'tmux', 'new-session', '-A', '-s', 'main' } },
-    { label = 'bash without ble.sh / cli_tweaks', args = { 'bash', '--norc', '--noprofile' } },
-  }
+  if IS_MACOS then
+    -- zsh, as a login shell (~/.zprofile puts Homebrew on PATH); ~/.zshrc
+    -- sends the OSC 133 marks itself.
+    config.launch_menu = {
+      { label = 'zsh (cli_tweaks)',  args = { 'zsh', '-l' } },
+      { label = 'tmux (session main)', args = { 'zsh', '-lc', 'tmux new-session -A -s main' } },
+      { label = 'zsh without cli_tweaks', args = { 'zsh', '-f' } },
+    }
+    -- Left Option is Alt (Alt+T, Alt+C, Alt+arrows ...). These are WezTerm's
+    -- defaults, spelled out because every Alt key in this file depends on
+    -- them. The RIGHT Option still types the Mac's special characters, but
+    -- only on keys this file does not bind: a `phys:` binding matches either
+    -- Option key, and with the physical-key loop at the end that is every
+    -- letter, 1-9, \ and -.
+    config.send_composed_key_when_left_alt_is_pressed = false
+    config.send_composed_key_when_right_alt_is_pressed = true
+  else
+    config.launch_menu = {
+      { label = 'bash (cli_tweaks)',  args = { 'bash', '-l' } },
+      { label = 'tmux (session main)', args = { 'tmux', 'new-session', '-A', '-s', 'main' } },
+      { label = 'bash without ble.sh / cli_tweaks', args = { 'bash', '--norc', '--noprofile' } },
+    }
+  end
 
   -- GNOME on Wayland: run as an X11 window (through XWayland). GNOME's
   -- compositor never draws title bars for native Wayland apps -- each app must
@@ -85,7 +105,9 @@ end
 -- ===========================================================================
 config.color_scheme = 'Tokyo Night'
 config.font = wezterm.font('FiraCode Nerd Font')
-config.font_size = 11.5
+-- macOS draws a point smaller than Windows / GNOME do: 11.5 there looks
+-- like 14 here.
+config.font_size = IS_MACOS and 14 or 11.5
 config.window_background_opacity = 0.9      -- Ctrl+B o toggles 0.9 <-> 1.0
 -- Windows 11 blur behind the window -- prettier, a bit less readable:
 -- config.win32_system_backdrop = 'Acrylic'
@@ -107,9 +129,6 @@ config.visual_bell = {
   fade_out_function = 'EaseOut', fade_out_duration_ms = 120,
   target = 'CursorColor',
 }
-
--- `alert` -> Windows toast / Ubuntu notify-send popup, even while focused.
-config.notification_handling = 'AlwaysShow'
 
 -- The normal Windows / GNOME title bar with the normal _ □ X buttons (on GNOME
 -- Wayland that needs enable_wayland = false, see Shell above), tabs right
@@ -171,10 +190,12 @@ end)
 --   after Ctrl+B y: green "copied N lines" for 2 s
 -- Below 110 columns the texts get shorter so the tabs keep their room
 -- (same rule as tmux's status-right on Ubuntu). The full list: Ctrl+B ?
+-- (the resize key after Ctrl+B: Ctrl+arrows, on macOS Alt+arrows -- see Keys)
+local RESIZE_KEY = IS_MACOS and 'Alt' or 'Ctrl'
 local HINTS = {
   idle   = { 'Alt+T new tab · Alt+K close tab · Alt+\\ Alt+- split · Alt+X close pane · Ctrl+B ? all keys',
              'Ctrl+B ? all keys' },
-  prefix = { 'then: | split right · - split below · z zoom · x close pane · Ctrl+← ↑ → ↓ resize · ? all keys',
+  prefix = { 'then: | split right · - split below · z zoom · x close pane · ' .. RESIZE_KEY .. '+← ↑ → ↓ resize · ? all keys',
              '| - split · z zoom · x close · ? keys' },
   resize = { '← ↑ → ↓ resize · Esc done', '← ↑ → ↓ · Esc' },
 }
@@ -247,9 +268,10 @@ end)
 local RESIZE_MODE = act.ActivateKeyTable { name = 'resize', one_shot = false, timeout_milliseconds = 3000 }
 
 -- Ctrl+B ?: the full cheatsheet in a new tab; q closes it. `keys` comes from
--- the pwsh profile / ~/.bash_aliases; no banner in that tab.
+-- the pwsh profile / ~/.bash_aliases / ~/.zshrc; no banner in that tab.
 local SHOW_KEYS = act.SpawnCommandInNewTab {
   args = IS_WINDOWS and { 'pwsh.exe', '-NoLogo', '-Command', 'keys -Stay' }
+      or IS_MACOS   and { 'zsh', '-lic', 'keys --stay' }
                      or { 'bash', '-c', '. ~/.bash_aliases && keys --stay' },
   set_environment_variables = NO_BANNER,
 }
@@ -293,6 +315,11 @@ local smart_copy = wezterm.action_callback(function(window, pane)
   end
 end)
 
+-- Moving between panes: Alt+arrows on Windows / Ubuntu. On macOS Alt+← → must
+-- reach the shell (word jumps; owner, 2026-12-21) and Ctrl+arrows belong to
+-- Mission Control, so it is Cmd+Alt+arrows there -- iTerm2's keys for it.
+local PANE_MOVE = IS_MACOS and 'CMD|ALT' or 'ALT'
+
 local keys = {
   { key = 'phys:B', mods = 'LEADER|CTRL', action = act.SendKey { key = 'b', mods = 'CTRL' } },
 
@@ -329,11 +356,18 @@ local keys = {
   { key = 'RightArrow', mods = 'CTRL|ALT', action = act.AdjustPaneSize { 'Right', 3 } },
   { key = 'UpArrow',    mods = 'CTRL|ALT', action = act.AdjustPaneSize { 'Up', 2 } },
   { key = 'DownArrow',  mods = 'CTRL|ALT', action = act.AdjustPaneSize { 'Down', 2 } },
+  -- move between panes: Alt+arrows -- on macOS Cmd+Alt+arrows, because
+  -- there Alt+← → are the word jumps on the command line (PANE_MOVE) ...
+  { key = 'LeftArrow',  mods = PANE_MOVE, action = act.ActivatePaneDirection 'Left' },
+  { key = 'RightArrow', mods = PANE_MOVE, action = act.ActivatePaneDirection 'Right' },
+  { key = 'UpArrow',    mods = PANE_MOVE, action = act.ActivatePaneDirection 'Up' },
+  { key = 'DownArrow',  mods = PANE_MOVE, action = act.ActivatePaneDirection 'Down' },
+  -- ... or Ctrl+B then an arrow, tmux's own default, on every OS
+  { key = 'LeftArrow',  mods = 'LEADER', action = act.ActivatePaneDirection 'Left' },
+  { key = 'RightArrow', mods = 'LEADER', action = act.ActivatePaneDirection 'Right' },
+  { key = 'UpArrow',    mods = 'LEADER', action = act.ActivatePaneDirection 'Up' },
+  { key = 'DownArrow',  mods = 'LEADER', action = act.ActivatePaneDirection 'Down' },
   -- ... and all of them also tmux-style after Ctrl+B
-  { key = 'LeftArrow',  mods = 'ALT', action = act.ActivatePaneDirection 'Left' },
-  { key = 'RightArrow', mods = 'ALT', action = act.ActivatePaneDirection 'Right' },
-  { key = 'UpArrow',    mods = 'ALT', action = act.ActivatePaneDirection 'Up' },
-  { key = 'DownArrow',  mods = 'ALT', action = act.ActivatePaneDirection 'Down' },
   { key = 'phys:Backslash', mods = 'LEADER|SHIFT', action = SPLIT_R },  -- |
   { key = 'phys:Backslash', mods = 'LEADER',       action = SPLIT_R },  -- \  (same key, no Shift)
   { key = 'phys:5',         mods = 'LEADER|SHIFT', action = SPLIT_R },  -- %
@@ -420,6 +454,19 @@ if not IS_WINDOWS then
       end
     end
   end
+end
+if IS_MACOS then
+  -- Ctrl+arrows never arrive on a Mac (Mission Control), so the tmux-style
+  -- resize is Ctrl+B Alt+arrow there -- tmux's own second resize key.
+  for _, a in ipairs { { 'LeftArrow', 'Left', 3 }, { 'RightArrow', 'Right', 3 },
+                       { 'UpArrow', 'Up', 2 }, { 'DownArrow', 'Down', 2 } } do
+    table.insert(keys, { key = a[1], mods = 'LEADER|ALT',
+                         action = act.Multiple { act.AdjustPaneSize { a[2], a[3] }, RESIZE_MODE } })
+  end
+  -- Alt+Enter is WezTerm's "toggle full screen". On a Mac it is the newline
+  -- key of Claude Code and other prompts (Esc + Enter) -- send that instead;
+  -- full screen is the green button.
+  table.insert(keys, { key = 'Enter', mods = 'ALT', action = act.SendString '\x1b\r' })
 end
 config.keys = keys
 

@@ -4,7 +4,7 @@
 Windows 11, and remote SSH targets (Raspberry Pi) — plus a clean, reworked set
 of installers and a good SSH config.
 
-_Last updated: 2026-10-05 (zsh trial planned)._
+_Last updated: 2026-12-21 (macOS pass started on the Mac)._
 
 ## Locked decisions
 
@@ -291,7 +291,16 @@ nushell / pwsh everywhere (rejected: new language / foreign on Unix).
 2. ✅ **CI on GitHub Actions** (2026-10-18): shellcheck, `.ps1` parse under
    5.1 + 7 with the ASCII rule, TOML/Lua/lesskey syntax, and the Ubuntu
    install/uninstall round trip — `.github/workflows/check.yml`.
-3. **macOS rewrite to parity** (needs a Mac to test). Owner, 2026-10-18:
+3. **macOS rewrite to parity** — IN PROGRESS since 2026-12-21, on the Mac.
+   Done: terminal picked (WezTerm); every feature ported to `macos/.zshrc` +
+   `macos/keys.txt` and tried in `macos/try.sh`; `macos/install.sh` /
+   `uninstall.sh` / `common.sh` + `tests/macos-configs-roundtrip.sh` + a CI job.
+   Installed for real the same day (configs, starship, packages, font,
+   WezTerm); the owner's first look was fine. Left: see docs/REMINDERS.md
+   section 3 (a key-by-key pass, a real uninstall + reinstall, the terminal
+   hotkey).
+   The original notes for this step:
+   (needs a Mac to test). Owner, 2026-10-18:
    not yet — first settle and try everything on Ubuntu/Windows, then do the
    Mac in one go. The zsh banner + `keys` belong to that pass.
    - **Pick the terminal first**: WezTerm (`shared/wezterm.lua` already runs

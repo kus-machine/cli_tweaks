@@ -135,31 +135,9 @@ if [ -x /usr/bin/dircolors ]; then
     alias egrep='egrep --color=auto'
 fi
 
-# alert -- desktop notification when a long command finishes:
-#   make; alert        sleep 5; alert
-# Title "done" or "failed (exit N)", the command as the text, and a terminal
-# or error icon. Forgot it on a running command? Ctrl+Z, then  fg; alert
-#
-# This was Ubuntu's stock `alias alert='notify-send --urgency=low ...'`. GNOME
-# Shell shows LOW-urgency notifications only in the list under the clock --
-# no pop-up banner -- so it looked like nothing happened. Rewritten as a
-# function with normal urgency. `$?` must be read on its first line, before
-# anything else overwrites it.
+# (`alert`, the desktop notification after a long command, was removed on
+# 2026-12-21: the owner never used it. Drop Ubuntu's stock alias too.)
 unalias alert 2>/dev/null
-alert() {
-    local status=$? cmd
-    cmd=$(history 1 | sed -e 's/^ *[0-9]\+ *//; s/[;&|] *alert *$//')
-    if ! command -v notify-send >/dev/null 2>&1; then
-        echo "alert: notify-send not found (apt install libnotify-bin)" >&2
-        return "$status"
-    fi
-    if (( status == 0 )); then
-        notify-send --urgency=normal -i terminal "done" "$cmd"
-    else
-        notify-send --urgency=normal -i error "failed (exit $status)" "$cmd"
-    fi
-    return "$status"
-}
 
 
 # cli_tweaks_f1 -- what F1 runs (bound in ~/.blerc, readline fallback in
@@ -400,9 +378,6 @@ t  tls  ta	tmux · list sessions · attach to the first one
 tn  tk	new tmux session · kill session (asks outside tmux)
 top  htop	btop system monitor
 c	clear the screen
-CMD; alert	desktop popup when CMD finishes (done / failed)
-	try:  sleep 5; alert   and switch windows
-	forgot it? Ctrl+Z, then  fg; alert
 
 # TYPING A COMMAND
 →  End  Ctrl+F	accept the grey suggestion
@@ -455,7 +430,7 @@ Ctrl+B <   Ctrl+B >	move the tab left / right
 
 # WEZTERM PANES  (Alt+… directly, or tmux-style: Ctrl+B, let go, then the key)
 Alt+\   Alt+-	split right · split below    = Ctrl+B |   Ctrl+B -
-Alt+← ↑ → ↓	move between panes
+Alt+← ↑ → ↓	move between panes           = Ctrl+B ← ↑ → ↓
 Ctrl+Alt+← ↑ → ↓	resize the pane              = Ctrl+B Ctrl+← ↑ → ↓
 	(after Ctrl+B: keep pressing arrows, Esc when done)
 Alt+Z   Alt+X	zoom the pane and back · close the pane (asks)

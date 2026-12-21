@@ -1,0 +1,108 @@
+# cli_tweaks · github.com/kus-machine/cli_tweaks        (Alt = the Option ⌥ key)
+
+# COMMANDS
+l  la  lss	list files · + folder sizes · biggest last
+tree [N] [DIR]	tree, N levels deep · tree1 … tree9 = tree N
+fin TEXT	find files by name, from the current folder
+bat FILE	show a file with syntax colours and line numbers
+tldr CMD	short ready-made examples instead of man (tldr tar)
+z PART  ·  zi PART	jump to a visited folder by part of its name
+	learns as you go: cd into it once, then  z cli
+	works anywhere · zi = pick from a list · z - = back
+gs  gd  gl	git status · git diff · git log graph
+t  tls  ta	tmux · list sessions · attach to the first one
+tn  tk	new tmux session · kill session (asks outside tmux)
+top  htop	btop system monitor
+c	clear the screen
+
+# TYPING A COMMAND
+→  End  Ctrl+F	accept the grey suggestion
+Alt+→  Alt+F	accept one word of it
+↑  ↓	history starting with what you typed
+Tab	complete · several choices left? they are listed
+Ctrl+T  Ctrl+R  Alt+C	fzf: file · history line · folder to cd into
+	with a preview on the side · Ctrl+/ hides it
+** then Tab	fzf file picker inside any command, e.g.  nano **
+Alt+W	copy the line you are typing
+	(Alt+Space, move, Alt+W = only that part)
+Alt+← →	jump one word
+Alt+Backspace	delete the word on the left
+Alt+Delete  Alt+D	delete the word on the right (Delete = Fn+⌫)
+Ctrl+Y	paste what you deleted last
+F1	examples for the command you are typing (tldr)
+	git commit + F1 -> git-commit · no page? opens man
+	(on a laptop keyboard: Fn+F1)
+
+@only tmux
+# TMUX  ("Ctrl+B x" = press Ctrl+B, release, then x; the Alt keys need no Ctrl+B)
+Alt+1 … Alt+9	go to tab N (or click it in the top bar)
+Alt+T	new tab, in the current folder
+Alt+N   Alt+K	rename the tab · close tab (asks: Enter = yes)
+Ctrl+B w	all tabs with previews · ↑ ↓ then Enter
+Ctrl+B |   Ctrl+B -	split the pane right · below
+Ctrl+B ← ↑ → ↓	move between panes (or click one)
+Ctrl+B Alt+← ↑ → ↓	resize the pane (keep pressing the arrow)
+Ctrl+B z	zoom the pane to the whole tab and back
+Ctrl+B ?	all tmux commands list (q to close)
+Shift+PgUp, mouse wheel	scroll back (q or Esc to stop)
+drag, 2×click, 3×click	copy the selection · word · line
+Ctrl+B d   Ctrl+B r	detach (session keeps running) · reload config
+Ukrainian layout	the same keys work (Ctrl+B ґ splits right)
+
+# TERMINAL.APP  (outside tmux)
+select, then Cmd+C	copy -- Terminal.app has no copy-on-select;
+	inside tmux and in WezTerm a selection is copied by itself
+Cmd+V	paste
+@only wezterm
+# WEZTERM TABS  (no Ctrl+B needed)
+Alt+1 … Alt+9	go to tab N (or click it in the top bar)
+Alt+T	new tab, in the current folder
+Alt+N   Alt+K	rename the tab · close tab (asks)
+Ctrl+D	exit the shell = close this pane (the last one closes the tab)
+Ctrl+B w	list of all tabs · ↑ ↓ then Enter (or type its number)
+Ctrl+B <   Ctrl+B >	move the tab left / right
+
+# WEZTERM PANES  (directly, or tmux-style: Ctrl+B, let go, then the key)
+Alt+\   Alt+-	split right · split below    = Ctrl+B |   Ctrl+B -
+Cmd+Alt+← ↑ → ↓	move between panes           = Ctrl+B ← ↑ → ↓
+	(Alt+← → alone jump over words on a Mac)
+Ctrl+Alt+← ↑ → ↓	resize the pane              = Ctrl+B Alt+← ↑ → ↓
+	(after Ctrl+B: keep pressing arrows, Esc when done)
+Alt+Z   Alt+X	zoom the pane and back · close the pane (asks)
+Ctrl+B q	numbers appear on the panes: press one to jump there
+Ctrl+B {	the same, but swaps this pane with the one you pick
+Ctrl+B !	move this pane out into its own tab
+Ctrl+B s   Ctrl+B S	workspaces (= tmux sessions): switch · new one
+	no detach: closing WezTerm ends them (use tmux)
+
+# WEZTERM COPY & PASTE
+select with the mouse	copied already · Cmd+V or right click pastes
+Cmd+C   Cmd+V	copy the selection · paste
+Ctrl+C	copies when something is selected, otherwise interrupts
+Ctrl+B y	copy the OUTPUT of the last command
+	try:  ls   then Ctrl+B y   and paste it anywhere
+4× click	select one command's whole output
+Ctrl+B Space	numbers appear over every hash / path / URL / IP:
+	type one -> it is copied.  try it on:  git log --oneline
+Ctrl+B u	the same for links only -> opens the one you pick
+Ctrl+click	open a link (a plain click only selects)
+Ctrl+B [	copy mode: arrows move, v starts selecting, y copies, Esc leaves
+
+# WEZTERM SCROLL & MORE
+Shift+PgUp  Shift+PgDn	scroll back / forward (PgUp = Fn+↑; or the wheel)
+Alt+PgUp  Alt+PgDn	jump to the previous / next command
+Alt+Enter	new line in Claude Code (not full screen, on a Mac)
+Ctrl+B /	search the scrollback · Enter = older match · Esc closes
+Ctrl+B o   Ctrl+B r	see-through on/off · reload the config
+Ctrl+B l   Ctrl+B :	launcher (tmux, zsh without cli_tweaks) · command palette
+Ctrl+B ?	this list in its own tab (q closes it)
+Ukrainian layout	every key works as on the Latin one
+right Option	types special characters only on keys not used above
+@all
+
+# LONG OUTPUT  (git log, git diff, man, keys -- the less pager; both layouts)
+Space  b	page down / up  (PgDn PgUp too)
+d  u	half a page down / up
+g  G	to the top / to the bottom
+/  n  N	search · next match · previous match
+q	quit

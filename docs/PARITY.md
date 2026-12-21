@@ -7,30 +7,51 @@ Legend: ✅ done · 🟡 partial / drifted · 📝 planned · 🚫 not applicabl
 
 | Capability            | Tool / mechanism                    | Ubuntu24 | macOS (zsh) | Windows (pwsh7) |
 |-----------------------|-------------------------------------|:--------:|:-----------:|:---------------:|
-| Prompt                | **starship** (`shared/starship.toml`)| ✅       | 🟡 manual PS1| ✅ (newline fix 2026-10-12) |
-| Terminal emulator     | **WezTerm** (`shared/wezterm.lua`); Alacritty parked in `legacy/alacritty/` 2026-10-18 | ✅ WezTerm | 📝 (to decide) | ✅ WezTerm |
-| Open a terminal: `Ctrl+Alt+T` | Ubuntu: WezTerm becomes the default (`install-default-terminal.sh`); Windows: a PowerToys Keyboard Manager remap, set up by hand (`windows/README.md`) | ✅ (not in `keys` yet) | 📝 | 🟡 manual, PowerToys (a Start-menu shortcut key costs Explorer ~3 s) |
-| Font                  | FiraCode Nerd Font                   | ✅       | 📝          | ✅              |
-| `ls` w/ icons         | **eza** — `l` `la` `lss`             | ✅       | 🟡 partial  | ✅              |
-| `tree`                | eza `tree [depth]` + `tree1`..`tree9` | ✅       | 🟡 blind, untested | ✅ (seen 2026-10-18) |
-| find                  | `fin` — fd from the current dir      | ✅       | 📝          | ✅              |
-| Fuzzy search          | **fzf** + fd (Ctrl+T/R, Alt+C)       | ✅       | 🟡 no fd cfg| ✅ PSFzf, lazy-loaded; both keyboard layouts (2026-10-18) |
-| Command examples      | **tldr** (tealdeer) + `F1` while typing | ✅ | 📝 | ✅ (F1 seen 2026-10-18) |
-| fzf previews          | bat file / eza tree / full command, `Ctrl+/` toggles | ✅ | 📝 | ✅ (cmd.exe syntax; seen 2026-10-18) |
-| Inline autosuggestion | grey text as you type                | ✅ ble.sh| ✅ zsh-autosuggestions | ✅ PSReadLine |
-| Input-line colours    | Tokyo Night faces (`Ubuntu24/configs/.blerc`) | ✅ | 📝          | 📝              |
-| Smart cd              | **zoxide** (`z`, `zi`)               | ✅       | 🟡 *not wired* | ✅          |
-| History (big, dedup, prefix ↑↓, shared live) | shell history opts        | ✅       | 🟡 blind, untested | ✅ (PSReadLine) |
-| git shortcuts         | `gs` `gd` `gl`                       | ✅       | ✅ gs/gd/gl/gl1| ✅ (`gl` alias removed, checked 2026-10-12) |
-| System monitor        | **btop** (`top`/`htop`)             | ✅       | 📝          | ✅ (btop4win)   |
-| Multiplexer           | **tmux** (`t`/`ta`/`tk`/`tn`)       | ✅ (WezTerm: its own tabs/panes, tmux keys; tmux still there) | ✅          | ✅ WezTerm tabs/panes, tmux keys (no detach) |
-| Copy to clipboard     | tmux copy-pipe + `Alt+W` on the line | ✅ xclip | 🟡 pbcopy, untested | ✅ WezTerm: select = copy, Ctrl+C/V, Ctrl+B y (no Alt+W) |
-| Word-jump keys        | Alt/Ctrl + arrows                    | ✅       | 🟡 blind, untested | ✅       |
-| Word-delete keys      | Ctrl/Alt+Backspace ⌫word, Ctrl+Del word⌦ | ✅ ble.sh + readline fallback | 🟡 blind, untested | ✅ PSReadLine, pinned |
-| Uninstall / revert    | manifest-driven uninstaller          | ✅ `--configs` ×3 + reinstall run for real 2026-10-18 (laptop); 🟡 `--full` dry-run only | 📝          | ✅ `-Cosmetic` ×2 + reinstall run for real 2026-10-18 |
-| Startup banner + `keys` | cat + key macros on a new terminal; `keys` = full cheatsheet | ✅ | 📝 | ✅ (`windows/keys.txt`, Ctrl+B ?) |
-| Done notification     | `alert` after a long command       | ✅ notify-send | 📝 | 🟡 OSC 777 → toast, not eyeballed |
-| `less` keys on the UA layout | `shared/lesskey` (d = в, q = й …) | ✅ (2026-10-18) | 📝 | ✅ |
+| Prompt                | **starship** (`shared/starship.toml`)| ✅       | ✅ (2026-12-21) | ✅ (newline fix 2026-10-12) |
+| Terminal emulator     | **WezTerm** (`shared/wezterm.lua`); Alacritty parked in `legacy/alacritty/` 2026-10-18 | ✅ WezTerm | ✅ WezTerm (2026-12-21) | ✅ WezTerm |
+| Open a terminal: `Ctrl+Alt+T` | Ubuntu: WezTerm becomes the default (`install-default-terminal.sh`); Windows: a PowerToys Keyboard Manager remap, set up by hand (`windows/README.md`) | ✅ (not in `keys` yet) | 🚫 (Spotlight / Dock) | 🟡 manual, PowerToys (a Start-menu shortcut key costs Explorer ~3 s) |
+| Font                  | FiraCode Nerd Font                   | ✅       | ✅ (Terminal.app: set its font by hand) | ✅              |
+| `ls` w/ icons         | **eza** — `l` `la` `lss`             | ✅       | ✅ (2026-12-21) | ✅              |
+| `tree`                | eza `tree [depth]` + `tree1`..`tree9` | ✅       | ✅ (2026-12-21) | ✅ (seen 2026-10-18) |
+| find                  | `fin` — fd from the current dir      | ✅       | ✅ (2026-12-21) | ✅              |
+| Fuzzy search          | **fzf** + fd (Ctrl+T/R, Alt+C)       | ✅       | ✅ (2026-12-21) | ✅ PSFzf, lazy-loaded; both keyboard layouts (2026-10-18) |
+| Command examples      | **tldr** (tealdeer) + `F1` while typing | ✅ | ✅ (2026-12-21) | ✅ (F1 seen 2026-10-18) |
+| fzf previews          | bat file / eza tree / full command, `Ctrl+/` toggles | ✅ | ✅ (2026-12-21) | ✅ (cmd.exe syntax; seen 2026-10-18) |
+| Inline autosuggestion | grey text as you type                | ✅ ble.sh| ✅ zsh-autosuggestions (grey 242) | ✅ PSReadLine |
+| Input-line colours    | Tokyo Night faces (`Ubuntu24/configs/.blerc`) | ✅ | ✅ zsh-syntax-highlighting, Tokyo Night | 📝              |
+| Smart cd              | **zoxide** (`z`, `zi`)               | ✅       | ✅ (2026-12-21) | ✅          |
+| History (big, dedup, prefix ↑↓, shared live) | shell history opts        | ✅       | ✅ (2026-12-21) | ✅ (PSReadLine) |
+| git shortcuts         | `gs` `gd` `gl`                       | ✅       | ✅ gs/gd/gl | ✅ (`gl` alias removed, checked 2026-10-12) |
+| System monitor        | **btop** (`top`/`htop`)             | ✅       | ✅ (2026-12-21) | ✅ (btop4win)   |
+| Multiplexer           | **tmux** (`t`/`ta`/`tk`/`tn`)       | ✅ (WezTerm: its own tabs/panes, tmux keys; tmux still there) | ✅ tmux; WezTerm tabs/panes (Cmd+Alt+arrows) | ✅ WezTerm tabs/panes, tmux keys (no detach) |
+| Copy to clipboard     | tmux copy-pipe + `Alt+W` on the line | ✅ xclip | ✅ WezTerm: select = copy, Cmd+C/V; `Alt+W`; 🟡 tmux pbcopy not eyeballed | ✅ WezTerm: select = copy, Ctrl+C/V, Ctrl+B y (no Alt+W) |
+| Word-jump keys        | Alt/Ctrl + arrows                    | ✅       | ✅ **Alt+← →** (not Ctrl: Mission Control) | ✅       |
+| Word-delete keys      | Ctrl/Alt+Backspace ⌫word, Ctrl+Del word⌦ | ✅ ble.sh + readline fallback | ✅ Alt+Backspace, Alt+Delete | ✅ PSReadLine, pinned |
+| Uninstall / revert    | manifest-driven uninstaller          | ✅ `--configs` ×3 + reinstall run for real 2026-10-18 (laptop); 🟡 `--full` dry-run only | 🟡 `macos/uninstall.sh`: round trip passes in a temp `$HOME`; not yet run for real | ✅ `-Cosmetic` ×2 + reinstall run for real 2026-10-18 |
+| Startup banner + `keys` | cat + key macros on a new terminal; `keys` = full cheatsheet | ✅ | ✅ (`macos/keys.txt`, Ctrl+B ?) | ✅ (`windows/keys.txt`, Ctrl+B ?) |
+| `less` keys on the UA layout | `shared/lesskey` (d = в, q = й …) | ✅ (2026-10-18) | 🟡 wired, less 710 installed; not eyeballed | ✅ |
+
+**macOS, 2026-12-21 (first session on the Mac, macOS 15 / zsh 5.9):** the whole
+feature set was ported into `macos/.zshrc` (+ `macos/keys.txt`) and checked in
+`macos/try.sh` — a trial zsh that replaces nothing in `$HOME` — driven through
+an isolated tmux: banner, starship, `l`/`tree`/`fin`/`z`, prefix ↑, word
+jumps and deletes, Alt+W, F1, Ctrl+T / Ctrl+R / Alt+C with previews. The owner
+tried it in Terminal.app the same day. "🟡 trial" in the table = works there,
+**not installed yet**. `macos/install.sh` / `uninstall.sh` exist and pass
+`tests/macos-configs-roundtrip.sh`; no real install has been run, WezTerm is
+not installed (its macOS branch in `wezterm.lua` is unparsed), and the
+input colours and the Ukrainian layout are not
+eyeballed. Deliberate macOS differences: word jumps on `Alt+← →`, panes on
+`Cmd+Alt+arrows` (WezTerm) / `Ctrl+B` + arrow (tmux), copy/paste on `Cmd+C/V`,
+Tab completes bash-style (no menu), `alias ls=eza` kept.
+
+**macOS, later the same day:** installed for real — `install.sh --configs
+--starship`, then `--packages --fonts --wezterm` (new: tealdeer, less 710,
+FiraCode Nerd Font, wezterm@nightly; everything else was pre-existing).
+WezTerm parsed `shared/wezterm.lua`, and the owner's first look in WezTerm
+was "all fine", including Shift+Enter in Claude Code (native in WezTerm — no
+binding of ours). Not walked through key by key: the Ukrainian layout, less
+on it, tmux's pbcopy copy, Ctrl+B y. `uninstall.sh` has not been run for real.
 
 Windows was installed and verified on 2026-07-12 (Windows 11, pwsh 7.6.3): all
 tools install via winget, the profile loads clean, and every macro/tool resolves.
@@ -51,7 +72,8 @@ WezTerm by the owner: banner, starship, fzf keys + previews, F1, `tree`, `z`,
 Ukrainian letters, Ctrl+D / Ctrl+R / Ctrl+T / Alt+C on both keyboard layouts
 (fixed that day — see `__ct_twin_keys` in CLAUDE.md). `uninstall.ps1
 -Cosmetic` twice (the 2nd run a no-op) and a reinstall left the manifest
-consistent. Still not eyeballed: `alert`.
+consistent. (`alert`, the done-notification, was never eyeballed and was removed from all
+three platforms on 2026-12-21 — the owner does not use it.)
 
 **Ubuntu, 2026-10-18 (laptop, branch `wezterm_dev`):** the uninstaller rewrite
 run for real. `./uninstall.sh --configs` three times: 5 originals restored
@@ -116,24 +138,12 @@ several things that looked fine but were not:
 
 ## Known drift / cleanup to reconcile
 
-- **Terminal**: WezTerm on Windows and Ubuntu; macOS still to decide (PLAN
-  decision 2). tmux stays on Ubuntu (ssh, detach). The WezTerm keys mirror tmux;
+- **Terminal**: WezTerm on Windows, Ubuntu and macOS (PLAN decision 2). tmux stays on Ubuntu (ssh, detach). The WezTerm keys mirror tmux;
   WezTerm also has direct `Alt+\` `Alt+-` `Alt+Z` `Alt+X` / `Ctrl+Alt+arrows`
   pane keys that tmux does not have yet — add them there if they stick.
-- **`keys` lives in two places**: Ubuntu's heredoc in `.bash_aliases`, Windows'
-  `windows/keys.txt`. Same format. Ubuntu's has an `@only tmux` and an
+- **`keys` lives in three places**: Ubuntu's heredoc in `.bash_aliases`, Windows'
+  `windows/keys.txt`, macOS' `macos/keys.txt`. Same format. Ubuntu's has an `@only tmux` and an
   `@only wezterm` block; the WezTerm one repeats Windows' tab/pane/copy rows —
   change both when a `wezterm.lua` key changes.
-- **`shared/lesskey`** is wired on Windows and Ubuntu, not on macOS yet
-  (it needs less >= 582 to read the source file — check the Mac's `less --version`).
-
-- **zoxide is wired on Ubuntu and Windows only.** The macOS README tells you to
-  `brew install zoxide`, but `.zshrc` does not run `zoxide init` yet.
-  Decision: **adopt zoxide as canonical** and add `zoxide init`
-  to Ubuntu, macOS, Windows, and (optionally) remote.
-- **git aliases**: `gs/gd/gl` everywhere now; macOS still has an extra `gl1`
-  (drop it or fold it into `gl`).
-- **`fin`, btop on macOS** are simply not wired yet (part of PLAN step 3), not
-  "not applicable".
 - **tmux.conf** is duplicated (`Ubuntu24/` and `macos/`) and 99% identical —
   candidate to move into `shared/tmux.conf`.

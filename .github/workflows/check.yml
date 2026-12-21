@@ -14,6 +14,11 @@
 #            installers are ASCII-only (5.1 rule, CLAUDE.md); and the Ubuntu
 #            install/uninstall round trip in a throwaway $HOME
 #            (tests/ubuntu-configs-roundtrip.sh).
+#   macos    the macOS scripts parse under the system bash (3.2 -- no
+#            mapfile, empty arrays are "unbound"); .zshrc parses under the
+#            Mac's own zsh; the macOS install/uninstall round trip in a
+#            throwaway $HOME (tests/macos-configs-roundtrip.sh). No Homebrew
+#            install is made.
 #   windows  install.ps1 / uninstall.ps1 parse under Windows PowerShell 5.1,
 #            read the way 5.1 reads them (ANSI); every .ps1 parses under
 #            PowerShell 7. There is no pwsh on the Ubuntu machines, so a
@@ -42,7 +47,9 @@ jobs:
           sudo apt-get install -y -qq shellcheck zsh tmux lua5.4 less jq >/dev/null
 
       - name: shellcheck - installer scripts
-        run: shellcheck -x --severity=warning Ubuntu24/install.sh Ubuntu24/uninstall.sh Ubuntu24/scripts/*.sh tests/*.sh
+        run: |
+          shellcheck -x --severity=warning Ubuntu24/install.sh Ubuntu24/uninstall.sh Ubuntu24/scripts/*.sh tests/*.sh
+          shellcheck -x --severity=warning macos/install.sh macos/uninstall.sh macos/common.sh macos/try.sh
 
       - name: shellcheck - bash configs
         # SC1090: `source` of a computed path (ble.sh, ~/.bashrc.local) is on
@@ -93,6 +100,25 @@ jobs:
 
       - name: Ubuntu install/uninstall round trip
         run: tests/ubuntu-configs-roundtrip.sh
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: bash 3.2 / zsh syntax
+        # /bin/bash is what `#!/usr/bin/env bash` finds on a Mac without a
+        # Homebrew bash: 3.2.
+        run: |
+          /bin/bash --version | head -n 1
+          for f in macos/install.sh macos/uninstall.sh macos/common.sh macos/try.sh tests/macos-configs-roundtrip.sh; do
+              /bin/bash -n "$f"
+          done
+          zsh -n macos/.zshrc
+          echo ok
+
+      - name: macOS install/uninstall round trip
+        run: /bin/bash tests/macos-configs-roundtrip.sh
 
   windows:
     runs-on: windows-latest

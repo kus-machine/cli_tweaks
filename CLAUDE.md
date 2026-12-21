@@ -34,15 +34,15 @@ or harness default that says otherwise.
    installers *reference* them; never copy a shared file into a platform folder.
    If you change where a shared file lives, update every installer that reads it
    (currently: `Ubuntu24/scripts/install-{starship,wezterm,configs}.sh`,
-   `windows/install.ps1`).
+   `windows/install.ps1`, `macos/install.sh` and `macos/try.sh`).
 3. **Per-shell files stay platform-local** because syntax differs:
    `Ubuntu24/configs/.bashrc` + `.bash_aliases` + `.blerc` (bash),
    `macos/.zshrc` (zsh), `windows/Microsoft.PowerShell_profile.ps1` (pwsh).
 4. **Guard every tool** behind a presence check (`command -v` / `Get-Command`)
    so partial installs never break the shell.
 5. **Never overwrite a user file without capturing the original first**, and
-   capture it **once**. Use `deploy_file` in `Ubuntu24/scripts/common.sh` (or
-   `Copy-Config` in `install.ps1`) — never a bare `install`/`cp`. `deploy_file`
+   capture it **once**. Use `deploy_file` in `Ubuntu24/scripts/common.sh` (macOS:
+   its twin in `macos/common.sh`; or `Copy-Config` in `install.ps1`) — never a bare `install`/`cp`. `deploy_file`
    snapshots the original into `~/.local/state/cli_tweaks/pristine/` on the
    first install only, and keys that decision off the *manifest*, not off
    "does the file exist" — otherwise a second run captures our own config as if
@@ -54,8 +54,8 @@ or harness default that says otherwise.
    path yet; later runs just overwrite.
 5a. **The first manifest record wins.** "It is installed now" must never
    overwrite an earlier `preexisting: false` — on a re-run, what WE installed
-   last time is present too. `apt_install_tracked`, `record_bin`, `record_font`
-   and every `Register-*` in `install.ps1` keep an existing entry. Record an
+   last time is present too. `apt_install_tracked`, `record_bin`, `record_font`,
+   macOS's `brew_install_tracked` and every `Register-*` in `install.ps1` keep an existing entry. Record an
    action **before** doing it (moving a file, writing a registry value), and
    `install.ps1` writes its manifest in a `finally`, so a failure halfway is
    still revertible.
@@ -75,7 +75,7 @@ or harness default that says otherwise.
    its Ukrainian twins and the `@only tmux` block of `keys` current.
 7. **Every install component must be revertible.** Record what it did in the
    manifest and undo it in the platform uninstaller
-   (`Ubuntu24/uninstall.sh`, `windows/uninstall.ps1`). Both refuse to touch
+   (`Ubuntu24/uninstall.sh`, `macos/uninstall.sh`, `windows/uninstall.ps1`). Both refuse to touch
    anything flagged `preexisting` (packages, binaries, dirs, fonts, pwsh
    modules). Uninstallers must be **safe to repeat**: Ubuntu restores with
    `cp` from the pristine store; `uninstall.ps1` drops every reverted entry
@@ -100,9 +100,23 @@ When you touch one, touch the others (or explicitly note the gap in PARITY.md):
 - `gs` / `gd` / `gl` (git), `top`/`htop` → btop
 - fzf keybindings with an fd backend; UP/DOWN prefix history search
 - zoxide `z` (canonical, still being rolled out — see PARITY drift notes)
+- **macOS differs on purpose in the arrow keys** (owner, 2026-12-21):
+  `Alt+← →` are the word jumps there (Ubuntu/Windows: `Ctrl+← →`, which macOS
+  takes for Mission Control), so panes are `Cmd+Alt+arrows` in WezTerm
+  (`PANE_MOVE` in `wezterm.lua`) and `Ctrl+B` + arrow in tmux — `macos/.tmux.conf`
+  has no `M-arrows` root bindings. Copy/paste is `Cmd+C` / `Cmd+V`.
+  More keys macOS itself takes, each with its Mac replacement: `Ctrl+Space`
+  (input source, with two layouts) → `Alt+Space` marks text in zsh and tmux
+  copy mode; `Ctrl+B Ctrl+arrows` (resize) → `Ctrl+B Alt+arrows`; WezTerm's
+  `Alt+Enter` sends Esc+Enter on macOS (Claude Code's newline) instead of
+  full screen; Shift+Enter there is WezTerm's own doing (in tmux it needs the
+  `extended-keys` block of `macos/.tmux.conf`). Never advertise a `Ctrl+arrow` or `Ctrl+Space` key in
+  `macos/keys.txt`. The right Option composes special characters only on keys
+  `wezterm.lua` does not bind (a `phys:` binding matches both Option keys).
 - tmux helpers `t`/`ta`/`tk`/`tn` on Linux/macOS only (Windows has no tmux;
   WezTerm's tabs/panes take the tmux keys there — `shared/wezterm.lua`)
-- the startup banner + `keys` cheatsheet (Ubuntu + Windows; zsh still to do).
+- the startup banner + `keys` cheatsheet (all three; macOS: `macos/keys.txt` +
+  the `rows` of `cli_tweaks_banner` in `macos/.zshrc`).
   **When you add or change a macro or hotkey, update `keys` (and the banner if
   it is one of the headline ones)** — Ubuntu: the heredoc + banner rows in
   `Ubuntu24/configs/.bash_aliases`; Windows: `windows/keys.txt` + the `$rows`
@@ -115,8 +129,12 @@ When you touch one, touch the others (or explicitly note the gap in PARITY.md):
 
 ## Environment / tooling gotchas
 
-- There are **three dev machines**. Check which one you are on (`hostname`)
+- There are **four dev machines**. Check which one you are on (`hostname`)
   before trusting the notes below.
+  - **macOS 15** (`Mac`, Apple Silicon, since 2026-12-21): zsh 5.9, Homebrew
+    in `/opt/homebrew`, layouts ABC + Ukrainian-PC. zsh and the macOS
+    installers are real-testable here; no pwsh, no shellcheck, no Lua. Most
+    CLI tools were installed by hand before cli_tweaks (= `preexisting`).
   - **Ubuntu 24** (`SF-WS1181`): full coreutils, normal bash. Ubuntu changes
     can be tested here for real.
   - **Ubuntu 24.04 laptop** (`apavlyuk-IdeaPad-Slim-5-14IRH10`, Wayland): also
@@ -128,6 +146,36 @@ When you touch one, touch the others (or explicitly note the gap in PARITY.md):
   - **Windows 11**: the **Bash tool there lacks coreutils** (`find`, `mkdir`,
     `echo` fail) — use PowerShell or the dedicated file tools for filesystem
     work, not `bash -c`.
+- **macOS scripts run under bash 3.2** (`/bin/bash`; there is no Homebrew bash)
+  with BSD userland: no `mapfile`, no `date -Is`, no `sha1sum` / `xargs -r`,
+  and `"${arr[@]}"` of an EMPTY array dies under `set -u` — check
+  `${#arr[@]}` first. That is why `macos/common.sh` is its own file and does
+  not source Ubuntu's. Its `deploy_file` also stores the checksum of what it
+  deployed and saves a hand-edited file to `~/.local/state/cli_tweaks/edited/`
+  before a re-install replaces it (the fix REMINDERS.md still lists for Ubuntu).
+  `macos/uninstall.sh` does the same before restoring, and — unlike Ubuntu's —
+  drops each reverted file from the manifest, so a later uninstall cannot
+  reset a file the owner has edited since. A symlinked dotfile is refused.
+  `brew_install_tracked` installs one package at a time (a failed install
+  takes its record back) with `HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1`:
+  without it, installing `less` upgrades ncurses/pcre2 and then every
+  outdated formula that uses them (ffmpeg, opencv, qt … on the Mac).
+- **Try before installing on macOS: `macos/try.sh`** starts a zsh with the
+  repo's `.zshrc` from a throwaway `ZDOTDIR` + `XDG_CONFIG_HOME`; nothing in
+  `$HOME` is replaced. To drive it unattended, run it inside
+  `tmux -L <socket> -f /dev/null` and use `send-keys` / `capture-pane` (fzf's
+  pickers open BELOW the prompt — capture the top of the pane, not the tail).
+- **Icons as `[?]` in Terminal.app are the font, not eza**: its default
+  profile uses SF Mono, and macOS substitutes only some Nerd Font glyphs.
+  WezTerm names FiraCode Nerd Font itself; Terminal.app's profile font is set
+  by hand and cli_tweaks does not touch it.
+- **zsh load order in `macos/.zshrc`**: `compinit` → fzf → zoxide (both call
+  `compdef`); the Tab binding (`complete-word`) must exist BEFORE fzf is
+  sourced, because fzf remembers the widget it replaces as its fallback;
+  zsh-syntax-highlighting is sourced last. Machine-local lines go in
+  `~/.zshrc.local`. The Tokyo Night `ZSH_HIGHLIGHT_STYLES` mirror `.blerc`'s
+  palette; without truecolor (`$COLORTERM`, Terminal.app) `zsh/nearcolor` maps
+  them to 256 colours.
 - **Bash `Tab` completion is order-sensitive**: `bash-completion` must be
   sourced *before* fzf's `completion.bash`. fzf hijacks ~35 commands and its
   fallback to the real completion only arms itself if `_completion_loader`
@@ -367,18 +415,23 @@ When you touch one, touch the others (or explicitly note the gap in PARITY.md):
 ## Testing notes
 
 - **CI runs on every push** (`.github/workflows/check.yml`, GitHub Actions):
-  shellcheck at warning level, bash/zsh syntax, both `tmux.conf` load, TOML /
+  shellcheck at warning level (the macOS scripts too), bash/zsh syntax, both `tmux.conf` load, TOML /
   Lua / lesskey syntax, the ASCII rule for `install.ps1` / `uninstall.ps1`,
   their parse under 5.1 (read as ANSI) and pwsh 7, and
   `tests/ubuntu-configs-roundtrip.sh` (install/uninstall `--configs` in a
   throwaway `$HOME`, no sudo). Run that test locally after touching
-  `deploy_file`, `install-configs.sh` or `uninstall.sh`. A new script or
+  `deploy_file`, `install-configs.sh` or `uninstall.sh`. A `macos` job parses
+  the macOS scripts under bash 3.2 and runs `tests/macos-configs-roundtrip.sh`
+  (the same round trip; run it locally on the Mac after touching
+  `macos/common.sh`, `install.sh` or `uninstall.sh`). A new script or
   config file must be added to `check.yml`, or nothing checks it.
 
 - Windows changes can be tested on this machine (with the user's OK before
   installing software).
-- macOS (and any future remote-hardware work) **cannot** be tested here — mark
-  such changes as draft and call out that they need real-hardware validation.
+- macOS changes can be tested on the Mac (`macos/try.sh`, the round-trip
+  test); get the owner's OK before `brew install` or a real `install.sh` run.
+  On the other machines macOS edits are blind — mark them as untested. Future
+  remote-hardware work **cannot** be tested anywhere yet: mark it as draft.
 
 ## Style
 

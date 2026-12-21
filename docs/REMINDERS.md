@@ -56,18 +56,41 @@ repeat-safe, empty dirs pruned, pristine copy reused after `--full`). Left:_
 _`wezterm_dev` was validated on Windows and Ubuntu and merged into `main` on
 2026-10-18 (git history has the full record). Do these **on the Windows box**._
 
-1. **Not eyeballed yet:** `alert` (OSC 777 -> toast; PARITY.md).
-2. **pwsh startup, slightly over budget (low priority).** Measured after a
+1. **pwsh startup, slightly over budget (low priority).** Measured after a
    fresh boot, 2026-10-18 (`CLI_TWEAKS_TIMING` now shows the whole chain):
    pwsh -> profile 0.33 s, profile 0.22 s (env+PATH 59 ms, zoxide 36,
    PSReadLine 29, banner 28, layout twins 27, starship 23), first prompt
    0.07 s — ~0.3 s in a git repo. The slow COLD WezTerm start is Windows
    Defender, not this (CLAUDE.md); the owner declined an exclusion.
-3. **Small installer leftovers:** `uninstall.ps1 -Cosmetic` removes the
+2. **Small installer leftovers:** `uninstall.ps1 -Cosmetic` removes the
    WezTerm Start-menu shortcut (an install artifact); every
    `-SetDefaultTerminal` run piles up another `settings.json.bak.<ts>`;
    `-Starship` prints "already present - will not be removed" although the
    manifest correctly keeps it as ours.
-4. Delete `C:\Users\pawla\cli_tweaks_cleanup_20261011_224657\` (quarantine
+3. Delete `C:\Users\pawla\cli_tweaks_cleanup_20261011_224657\` (quarantine
    of the old install; `cleanup.log` maps every file) — nothing in it is
    needed now that the new install works.
+
+---
+
+## 3. After the macOS pass (2026-12-21)
+
+_macOS was installed for real on 2026-12-21 and looked fine at first glance.
+Left over:_
+
+1. **On the Mac, not walked through yet:** Ctrl+R / Alt+C and `less` (q, d)
+   on the Ukrainian layout; `Ctrl+B y`; tmux's pbcopy copy; whether `ґ` sits
+   where `macos/.tmux.conf`'s Ukrainian twins expect it on the Ukrainian-PC
+   layout; Shift+Enter in Claude Code INSIDE tmux (four `extended-keys` lines
+   were added to `macos/.tmux.conf`, untested).
+2. **`macos/uninstall.sh --configs` + reinstall for real** (only the
+   throwaway-`$HOME` round trip has run), then flip that PARITY row to ✅.
+3. **A key that opens a new WezTerm window on macOS** (Ubuntu's Ctrl+Alt+T):
+   by hand, Shortcuts.app — the steps in `macos/README.md` are untested.
+4. **On Ubuntu and Windows — edited blind from the Mac, verify there:**
+   `alert` was removed from `.bash_aliases` and the pwsh profile (owner: not
+   needed); `Ctrl+B` + arrow now moves between WezTerm panes; Shift+Enter in
+   Claude Code should work in WezTerm as it does on the Mac (WezTerm's own
+   doing, nothing in `wezterm.lua`) — if it does not, note it in CLAUDE.md.
+   `Ubuntu24/configs/.tmux.conf` did NOT get the `extended-keys` lines.
+

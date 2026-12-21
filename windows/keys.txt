@@ -11,7 +11,7 @@ Ctrl+B <   Ctrl+B >	move the tab left / right
 
 # PANES  (Alt+… directly, or tmux-style: Ctrl+B, let go, then the key -- 5 s)
 Alt+\   Alt+-	split right · split below    = Ctrl+B |   Ctrl+B -
-Alt+← ↑ → ↓	move between panes
+Alt+← ↑ → ↓	move between panes           = Ctrl+B ← ↑ → ↓
 Ctrl+Alt+← ↑ → ↓	resize the pane              = Ctrl+B Ctrl+← ↑ → ↓
 	(after Ctrl+B: keep pressing arrows, Esc when done)
 Alt+Z	zoom the pane to the whole tab and back   = Ctrl+B z
@@ -58,8 +58,6 @@ gs  gd  gl	git status · git diff · git log graph
 rg TEXT	search inside files, from the current folder (ripgrep)
 top  htop	btop system monitor
 c	clear the screen
-CMD; alert	Windows notification when CMD finishes (done / failed)
-	try:  sleep 5; alert   and switch to another window
 keys	this list  (q closes)
 
 # TYPING A COMMAND

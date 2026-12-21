@@ -11,7 +11,7 @@ cli_tweaks/
 │   ├── PARITY.md            # canonical feature matrix across platforms
 │   └── ARCHITECTURE.md      # this file
 ├── shared/                  # portable, platform-agnostic configs (single source)
-│   ├── wezterm.lua          # terminal with tabs + panes — Windows and Ubuntu
+│   ├── wezterm.lua          # terminal with tabs + panes — Windows, Ubuntu, macOS
 │   ├── starship.toml        # prompt   — used by every shell
 │   ├── lesskey              # less's keys on the Ukrainian layout (Windows + Ubuntu)
 │   └── bat/themes/          # bat colour themes (tokyonight_night = default)
@@ -20,11 +20,15 @@ cli_tweaks/
 │   ├── uninstall.sh         # manifest-driven revert (--configs / --full)
 │   ├── scripts/*.sh         # one installer per component + common.sh
 │   └── configs/             # .bashrc, .bash_aliases, .blerc, .tmux.conf
-├── macos/                   # macOS (zsh) — being brought up to parity
-│   ├── .zshrc, .tmux.conf
-│   └── install.sh           # 📝 planned
+├── macos/                   # macOS (zsh + Homebrew)
+│   ├── .zshrc, .tmux.conf   # the shell config (aliases, keys, banner in one file)
+│   ├── keys.txt             # the `keys` / Ctrl+B ? cheatsheet
+│   ├── try.sh               # a trial zsh from a throwaway ZDOTDIR - installs nothing
+│   ├── install.sh           # brew-based, same switches (--packages ... --all)
+│   ├── uninstall.sh         # manifest-driven revert (--configs / --full)
+│   └── common.sh            # manifest + deploy_file for bash 3.2 / BSD tools
 ├── legacy/alacritty/        # parked, NOT maintained: Ubuntu's Alacritty option (until 2026-10-18)
-├── tests/                   # ubuntu-configs-roundtrip.sh (install/uninstall in a temp $HOME)
+├── tests/                   # ubuntu- / macos-configs-roundtrip.sh (install/uninstall in a temp $HOME)
 ├── .github/workflows/       # check.yml: CI on every push (shellcheck, .ps1 parse, round trip)
 └── windows/                 # Windows 11 — native PowerShell 7 + WezTerm
     ├── install.ps1          # winget-based, per-user, flag/switch model
@@ -74,4 +78,9 @@ are tracked in [PLAN.md](PLAN.md), not present in the tree yet.
 - **Terminal: WezTerm on Windows and Ubuntu** (Windows since 2026-10-12;
   Ubuntu's Alacritty option parked in `legacy/` on 2026-10-18, see PLAN.md
   decision 2). WezTerm brings tabs/panes with the tmux keys; tmux stays on
-  Ubuntu for SSH and detached sessions. macOS: decided in the Mac pass.
+  Ubuntu for SSH and detached sessions. macOS: WezTerm too (2026-12-21),
+  installed next to Terminal.app, which is left alone.
+- **macOS has its own `common.sh`** instead of sourcing Ubuntu's: that one is
+  apt/dpkg + GNU coreutils, and macOS scripts must run under bash 3.2. The
+  manifest format and the pristine store are the same; candidates to merge
+  once both have settled.
