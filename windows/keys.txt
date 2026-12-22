@@ -66,6 +66,7 @@ keys	this list  (q closes)
 Tab	complete; the choices show up as a menu
 Ctrl+T  Ctrl+R  Alt+C	fzf: file · history line · folder to cd into
 	with a preview on the side · Ctrl+/ hides it
+Shift+Enter	new line without running (Claude Code too) = Ctrl+Enter
 Ctrl+← →	jump one word
 Ctrl+Backspace  Ctrl+Delete	delete the word left / right
 F1	examples for the command you are typing (tldr)

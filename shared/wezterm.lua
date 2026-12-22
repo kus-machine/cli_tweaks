@@ -455,6 +455,13 @@ if not IS_WINDOWS then
     end
   end
 end
+if IS_WINDOWS then
+  -- Shift+Enter = new line in Claude Code. On Windows it arrives there as a
+  -- plain Enter and submits, while Ctrl+Enter works (tested 2026-12-23) -- so
+  -- send Ctrl+Enter. The pwsh profile binds Ctrl+Enter to "new line" too,
+  -- otherwise Shift+Enter would insert a line ABOVE at the pwsh prompt.
+  table.insert(keys, { key = 'Enter', mods = 'SHIFT', action = act.SendKey { key = 'Enter', mods = 'CTRL' } })
+end
 if IS_MACOS then
   -- Ctrl+arrows never arrive on a Mac (Mission Control), so the tmux-style
   -- resize is Ctrl+B Alt+arrow there -- tmux's own second resize key.

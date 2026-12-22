@@ -87,12 +87,15 @@ Left over:_
    throwaway-`$HOME` round trip has run), then flip that PARITY row to ✅.
 3. **A key that opens a new WezTerm window on macOS** (Ubuntu's Ctrl+Alt+T):
    by hand, Shortcuts.app — the steps in `macos/README.md` are untested.
-4. **On Ubuntu and Windows — edited blind from the Mac, verify there:**
-   `alert` was removed from `.bash_aliases` and the pwsh profile (owner: not
-   needed); `Ctrl+B` + arrow now moves between WezTerm panes; Shift+Enter in
-   Claude Code should work in WezTerm as it does on the Mac (WezTerm's own
-   doing, nothing in `wezterm.lua`) — if it does not, note it in CLAUDE.md.
-   `Ubuntu24/configs/.tmux.conf` did NOT get the `extended-keys` lines.
+4. **Edited blind from the Mac, verify there:**
+   - _Ubuntu:_ `alert` was removed from `.bash_aliases` (owner: not needed);
+     `Ctrl+B` + arrow now moves between WezTerm panes; Shift+Enter in Claude
+     Code should work in WezTerm as it does on the Mac (WezTerm's own doing) —
+     if it does not, note it in CLAUDE.md. `Ubuntu24/configs/.tmux.conf` did
+     NOT get the `extended-keys` lines.
+   - _Windows (configs deployed 2026-12-23):_ press `Ctrl+B` + arrow between
+     two panes, and Shift+Enter in Claude Code and at the pwsh prompt (now
+     sent as Ctrl+Enter, see CLAUDE.md).
 5. **SSH reminder, the other machines.** `docs/SSH.md` + `ssh_reminder` were
    added on the Mac. Ubuntu's copy (in `scripts/common.sh`, called at the end
    of `install.sh`) is untested there; `windows/install.ps1` has no reminder

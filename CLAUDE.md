@@ -363,6 +363,13 @@ When you touch one, touch the others (or explicitly note the gap in PARITY.md):
   `Ctrl+B` with a 5 s timeout plus direct Alt keys; normal title bar
   (`TITLE|RESIZE` — integrated buttons render as a dot/dash with the Nerd
   Font). WezTerm is the **nightly** (official zip, see below); stable is 2024-02.
+- **Shift+Enter in WezTerm on Windows is sent as Ctrl+Enter** (`wezterm.lua`,
+  `IS_WINDOWS` block). Unlike on the Mac, Claude Code there took Shift+Enter
+  for a plain Enter and submitted, while Ctrl+Enter gave a new line (owner,
+  2026-12-23; probably the Windows console dropping Shift, not proven). The
+  pwsh profile binds Ctrl+Enter to `AddLine` to match — change both together.
+- `install.ps1 -Configs` does NOT deploy `wezterm.lua`; only `-WezTerm` does
+  (and it also downloads the newest nightly unless WezTerm is running).
 - fzf on Windows runs `--preview` commands through **cmd.exe**: use `2>NUL`
   and `||`, not bash syntax. PSFzf reads `FZF_CTRL_T_OPTS` / `FZF_ALT_C_OPTS`
   / `FZF_CTRL_R_OPTS`, and runs `FZF_ALT_C_COMMAND` via Invoke-Expression.

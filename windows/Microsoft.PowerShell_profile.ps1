@@ -151,6 +151,10 @@ if (-not [Console]::IsOutputRedirected) {
     Set-PSReadLineKeyHandler -Key Ctrl+Delete     -Function KillWord
     Set-PSReadLineKeyHandler -Key RightArrow -Function ForwardChar   # accepts the suggestion at line end
     Set-PSReadLineKeyHandler -Key End        -Function EndOfLine
+    # Shift+Enter: new line without running the command. WezTerm sends it as
+    # Ctrl+Enter (for Claude Code, see shared/wezterm.lua), whose default here
+    # is "insert a line ABOVE" -- so give it Shift+Enter's own function.
+    Set-PSReadLineKeyHandler -Key Ctrl+Enter -Function AddLine
     # Ctrl+D: on an empty line exit the shell (closes the WezTerm pane), like
     # bash's EOF; on a non-empty line delete the char under the cursor.
     # PSReadLine's built-in DeleteCharOrExit does NOT reliably exit pwsh here
