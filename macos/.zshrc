@@ -52,14 +52,14 @@ setopt HIST_FCNTL_LOCK
 
 
 # ---------------------------------------------------------------------------
-# Completion  (Bash-like: complete as far as it is unique, list the choices)
+# Completion  (first Tab: complete + list the choices, second Tab: pick one)
 # ---------------------------------------------------------------------------
 # Before fzf and zoxide: both call `compdef`, which compinit defines.
 autoload -Uz compinit
 compinit
 
-unsetopt MENU_COMPLETE         # no cycling
-unsetopt AUTO_MENU             # don't auto-select
+unsetopt MENU_COMPLETE         # the first Tab never picks a choice by itself
+setopt AUTO_MENU               # ... the second one opens the menu (see below)
 setopt COMPLETE_IN_WORD        # bash-style behavior
 
 # File colours for the completion list -- and for eza, which reads LS_COLORS
@@ -67,11 +67,33 @@ setopt COMPLETE_IN_WORD        # bash-style behavior
 LS_COLORS="di=34:ln=36:so=35:pi=33:ex=32:bd=33;01:cd=33;01:su=37;41:sg=30;43:tw=30;42:ow=34;42:"
 LS_COLORS="${LS_COLORS}*.cpp=36:*.h=36:*.hpp=36:*.c=36:*.cc=36:*.cxx=36:"
 export LS_COLORS
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+# `ma` = the highlighted menu item: Tokyo Night's #283457, as in .blerc; the
+# nearest 256-colour shade where there is no truecolor (Terminal.app).
+if [[ $COLORTERM == (truecolor|24bit) ]]; then
+    zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} 'ma=48;2;40;52;87'
+else
+    zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} 'ma=48;5;237'
+fi
 
 # Tab completes the common part; when several choices are left they are
-# listed right away (no menu to step through).
+# listed right away. The second Tab opens the menu, as ble.sh does on Ubuntu:
+# Tab / Shift+Tab / arrows walk the choices, Enter takes the highlighted one
+# (without running the command), Esc leaves and puts the line back.
 bindkey '^I' complete-word
+if zmodload zsh/complist 2>/dev/null; then       # brings the menuselect keymap
+    zstyle ':completion:*' menu select
+    bindkey -M menuselect '^[[Z' reverse-menu-complete    # Shift+Tab
+    bindkey -M menuselect '^['   send-break               # Esc
+    # Spelled out because Esc is a key of its own here: both forms an arrow
+    # can arrive in must stay longer matches of it.
+    for __k in '^[[' '^[O'; do
+        bindkey -M menuselect "${__k}A" up-line-or-history
+        bindkey -M menuselect "${__k}B" down-line-or-history
+        bindkey -M menuselect "${__k}C" forward-char
+        bindkey -M menuselect "${__k}D" backward-char
+    done
+    unset __k
+fi
 
 
 # ---------------------------------------------------------------------------
@@ -520,10 +542,15 @@ CAT
 
     # WezTerm has its tabs and splits on the keys; with tmux they are commands.
     local tabs_row=$'t  ta  tn  tk\ttmux · attach · new · kill'
-    __cli_tweaks_in_wezterm && tabs_row=$'Alt+T  Alt+\\  Alt+-\ttab · split right · below'
+    # Alt+Z (zoom) gets a row of its own there -- the owner's favourite.
+    local -a zoom_row=()
+    if __cli_tweaks_in_wezterm; then
+        tabs_row=$'Alt+T  Alt+\\  Alt+-\ttab · split right · below'
+        zoom_row=($'Alt+Z\tzoom this pane and back')
+    fi
 
-    # Right-hand column: rows 3..11 are "command<TAB>what it does"; row 12,
-    # below the cat, is `keys` -- in the name's yellow, so it reads as "and
+    # Right-hand column: rows 3.. are "command<TAB>what it does"; the last
+    # one, below the cat, is `keys` -- in the name's yellow, so it reads as "and
     # here is where the full instructions continue" rather than one more item.
     local -a rows
     rows=(
@@ -535,6 +562,7 @@ CAT
         $'z PART\tjump to a visited folder'
         $'gs  gd  gl\tgit status · diff · log'
         "$tabs_row"
+        "${zoom_row[@]}"
         $'Ctrl+T Ctrl+R Alt+C\tfzf: file · history · cd'
         $'↑  →  Alt+W\thistory · accept · copy'
         $'F1  ·  tldr CMD\texamples for a command'

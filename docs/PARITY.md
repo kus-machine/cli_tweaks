@@ -44,7 +44,8 @@ not installed (its macOS branch in `wezterm.lua` is unparsed), and the
 input colours and the Ukrainian layout are not
 eyeballed. Deliberate macOS differences: word jumps on `Alt+← →`, panes on
 `Cmd+Alt+arrows` (WezTerm) / `Ctrl+B` + arrow (tmux), copy/paste on `Cmd+C/V`,
-Tab completes bash-style (no menu), `alias ls=eza` kept.
+`alias ls=eza` kept. (Tab had no menu there until 2026-12-26; now the second Tab
+opens one, as on Ubuntu -- zsh's own `menu select`.)
 
 **macOS, later the same day:** installed for real — `install.sh --configs
 --starship`, then `--packages --fonts --wezterm` (new: tealdeer, less 710,

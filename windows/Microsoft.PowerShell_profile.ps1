@@ -448,6 +448,7 @@ function global:cli_tweaks_banner {
         "z PART`tjump to a visited folder",
         "gs  gd  gl`tgit status · diff · log",
         "Alt+T  Alt+\  Alt+-`tnew tab · split → · ↓",
+        "Alt+Z`tzoom this pane and back",
         "Ctrl+T Ctrl+R Alt+C`tfzf: file · history · cd",
         "Ctrl+B y`tcopy last command output",
         "F1  ·  tldr CMD`texamples for a command",

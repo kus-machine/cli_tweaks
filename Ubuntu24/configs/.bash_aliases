@@ -300,10 +300,15 @@ CAT
 
     # WezTerm has its tabs and splits on the keys; with tmux they are commands.
     local tabs_row=$'t  ta  tn  tk\ttmux · attach · new · kill'
-    __cli_tweaks_in_wezterm && tabs_row=$'Alt+T  Alt+\\  Alt+-\ttab · split right · below'
+    # Alt+Z (zoom) gets a row of its own there -- the owner's favourite.
+    local -a zoom_row=()
+    if __cli_tweaks_in_wezterm; then
+        tabs_row=$'Alt+T  Alt+\\  Alt+-\ttab · split right · below'
+        zoom_row=($'Alt+Z\tzoom this pane and back')
+    fi
 
-    # Right-hand column: rows 3..11 are "command<TAB>what it does"; row 12,
-    # below the cat, is `keys` -- in the name's yellow, so it reads as "and
+    # Right-hand column: rows 3.. are "command<TAB>what it does"; the last
+    # one, below the cat, is `keys` -- in the name's yellow, so it reads as "and
     # here is where the full instructions continue" rather than one more item.
     local -a rows=(
         ''
@@ -314,6 +319,7 @@ CAT
         $'z PART\tjump to a visited folder'
         $'gs  gd  gl\tgit status · diff · log'
         "$tabs_row"
+        "${zoom_row[@]}"
         $'Ctrl+T Ctrl+R Alt+C\tfzf: file · history · cd'
         $'↑  →  Alt+W\thistory · accept · copy'
         $'F1  ·  tldr CMD\texamples for a command'
@@ -450,11 +456,12 @@ Ctrl+B w	list of all tabs · ↑ ↓ then Enter (or type its number)
 Ctrl+B <   Ctrl+B >	move the tab left / right
 
 # WEZTERM PANES  (Alt+… directly, or tmux-style: Ctrl+B, let go, then the key)
+Alt+Z	zoom this pane to the whole tab, again = back  = Ctrl+B z
 Alt+\   Alt+-	split right · split below    = Ctrl+B |   Ctrl+B -
 Alt+← ↑ → ↓	move between panes           = Ctrl+B ← ↑ → ↓
 Ctrl+Alt+← ↑ → ↓	resize the pane              = Ctrl+B Ctrl+← ↑ → ↓
 	(after Ctrl+B: keep pressing arrows, Esc when done)
-Alt+Z   Alt+X	zoom the pane and back · close the pane (asks)
+Alt+X	close the pane (asks)
 Ctrl+B q	numbers appear on the panes: press one to jump there
 Ctrl+B {	the same, but swaps this pane with the one you pick
 Ctrl+B !	move this pane out into its own tab

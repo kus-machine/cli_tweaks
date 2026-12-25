@@ -193,7 +193,7 @@ end)
 -- (the resize key after Ctrl+B: Ctrl+arrows, on macOS Alt+arrows -- see Keys)
 local RESIZE_KEY = IS_MACOS and 'Alt' or 'Ctrl'
 local HINTS = {
-  idle   = { 'Alt+T new tab · Alt+K close tab · Alt+\\ Alt+- split · Alt+X close pane · Ctrl+B ? all keys',
+  idle   = { 'Alt+Z zoom · Alt+T tab · Alt+K close tab · Alt+\\ Alt+- split · Alt+X close pane · Ctrl+B ? keys',
              'Ctrl+B ? all keys' },
   prefix = { 'then: | split right · - split below · z zoom · x close pane · ' .. RESIZE_KEY .. '+← ↑ → ↓ resize · ? all keys',
              '| - split · z zoom · x close · ? keys' },
