@@ -280,8 +280,9 @@ nushell / pwsh everywhere (rejected: new language / foreign on Unix).
 
 ### 📝 Next up (priority order)
 0. ✅ **Branch `wezterm_dev` merged into `main`** (2026-10-18), validated on
-   Windows and on the Ubuntu laptop. Windows leftovers: docs/REMINDERS.md
-   item 2.
+   Windows and on the Ubuntu laptop. Its Windows leftovers are done
+   (2026-12-31): pwsh-startup re-measured (~0.22 s, within budget), the three
+   installer-polish items closed, and the old quarantine folder removed.
 1. **Ubuntu installer safety fixes** — the uninstaller half was done
    2026-10-12 (apt simulation, record-before-act, repeat-safe); the install
    half is still in docs/REMINDERS.md.
@@ -297,7 +298,7 @@ nushell / pwsh everywhere (rejected: new language / foreign on Unix).
    `uninstall.sh` / `common.sh` + `tests/macos-configs-roundtrip.sh` + a CI job.
    Installed for real the same day (configs, starship, packages, font,
    WezTerm); the owner's first look was fine. Left: see docs/REMINDERS.md
-   section 3 (a key-by-key pass, a real uninstall + reinstall, the terminal
+   section 2 (a key-by-key pass, a real uninstall + reinstall, the terminal
    hotkey).
    The original notes for this step:
    (needs a Mac to test). Owner, 2026-10-18:
@@ -343,8 +344,9 @@ nushell / pwsh everywhere (rejected: new language / foreign on Unix).
   a file in `shared/`; the key descriptions live in three places (Ubuntu
   `keys` heredoc, `windows/keys.txt`, `HINTS` in `wezterm.lua`) — a small
   script that checks they agree.
-- **pwsh startup** ~0.47 s vs the ~0.2 s budget, starship ~0.37 s of it
-  (Windows; docs/REMINDERS.md item 2).
+- **pwsh startup** re-measured 2026-12-31: profile ~0.22 s (starship ~0.115 s
+  of it), essentially at the ~0.2 s budget; the slow COLD WezTerm start is
+  Windows Defender, not the profile (owner declined an exclusion, CLAUDE.md).
 - `bat` theme aligned with Tokyo Night (matches alacritty). Done 2026-10-05:
   `shared/bat/themes/tokyonight_night.tmTheme` (default) + `synthwave84`,
   deployed by `--configs`; `ansi` was rejected as too few colours.

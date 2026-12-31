@@ -188,7 +188,14 @@ function Test-WingetInstalled([string]$Id) {
 function Winget-Install([string]$Id) {
     $pre = Test-WingetInstalled $Id
     Register-Package $Id $pre
-    Write-Host ("  winget install {0}{1}" -f $Id, $(if ($pre) { '  (already present - will not be removed on uninstall)' } else { '' })) -ForegroundColor Cyan
+    # The "already present" note must reflect what the manifest RECORDS, not the
+    # live state. On a re-run the package IS present - because WE installed it
+    # last time - so $pre is $true, but the FIRST record wins (rule 5a): the
+    # entry stays preexisting:$false and uninstall WILL remove it. Reading $pre
+    # here printed "will not be removed" for our own starship/eza/... on every
+    # re-run, contradicting the manifest. Use the recorded flag instead.
+    $recPre = [bool](($Packages_ | Where-Object { $_.id -eq $Id } | Select-Object -First 1).preexisting)
+    Write-Host ("  winget install {0}{1}" -f $Id, $(if ($recPre) { '  (already present - will not be removed on uninstall)' } else { '' })) -ForegroundColor Cyan
     winget install --id $Id --exact --accept-source-agreements --accept-package-agreements --silent
     $rc = $LASTEXITCODE
     if (-not $pre -and -not (Test-WingetInstalled $Id)) {
@@ -238,6 +245,29 @@ function Save-Manifest {
     }
     Write-Utf8NoBom $ManifestPath ($m | ConvertTo-Json -Depth 6)
     Write-Host "  manifest -> $ManifestPath" -ForegroundColor DarkGray
+}
+
+# SSH is never auto-installed: ~/.ssh/config is private, so no installer reads
+# or writes it. Like Ubuntu's / macOS's ssh_reminder, nudge the user to set
+# keepalives by hand while ssh still reports ServerAliveInterval 0 - otherwise
+# a session hangs for good when the other side goes away. docs\SSH.md is the
+# generic how-to (no host names in it, ever).
+function Show-SshReminder {
+    $ssh = Get-Command ssh -ErrorAction SilentlyContinue
+    if (-not $ssh) { return }
+    $alive = $null
+    try {
+        $m = (& $ssh.Source -G localhost 2>$null |
+              Select-String -Pattern '^serveraliveinterval\s+(\d+)' |
+              Select-Object -First 1)
+        if ($m) { $alive = $m.Matches.Groups[1].Value }
+    } catch { return }
+    if ($alive -ne '0') { return }
+    $doc = Join-Path $RepoRoot 'docs\SSH.md'
+    Write-Host ""
+    Write-Host "  do not forget your SSH settings! (by hand - no installer touches ~/.ssh/config)" -ForegroundColor DarkYellow
+    Write-Host "  right now a session hangs for good when the other side goes away." -ForegroundColor DarkYellow
+    Write-Host ("  what to add, and where:  {0}" -f $doc) -ForegroundColor DarkYellow
 }
 
 if (-not ($All -or $Shell -or $Packages -or $Fonts -or $Starship -or $Configs -or $WezTerm -or $SetDefaultTerminal -or $SetWindowsDefaultTerminalApp)) {
@@ -519,5 +549,6 @@ try {
 } finally {
     Save-Manifest
 }
+Show-SshReminder
 Write-Host "`nDone." -ForegroundColor Green
 exit 0   # avoid leaking a stray non-zero $LASTEXITCODE from winget subcommands

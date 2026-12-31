@@ -51,29 +51,7 @@ repeat-safe, empty dirs pruned, pristine copy reused after `--full`). Left:_
 
 ---
 
-## 2. Windows leftovers after the `wezterm_dev` merge
-
-_`wezterm_dev` was validated on Windows and Ubuntu and merged into `main` on
-2026-10-18 (git history has the full record). Do these **on the Windows box**._
-
-1. **pwsh startup, slightly over budget (low priority).** Measured after a
-   fresh boot, 2026-10-18 (`CLI_TWEAKS_TIMING` now shows the whole chain):
-   pwsh -> profile 0.33 s, profile 0.22 s (env+PATH 59 ms, zoxide 36,
-   PSReadLine 29, banner 28, layout twins 27, starship 23), first prompt
-   0.07 s — ~0.3 s in a git repo. The slow COLD WezTerm start is Windows
-   Defender, not this (CLAUDE.md); the owner declined an exclusion.
-2. **Small installer leftovers:** `uninstall.ps1 -Cosmetic` removes the
-   WezTerm Start-menu shortcut (an install artifact); every
-   `-SetDefaultTerminal` run piles up another `settings.json.bak.<ts>`;
-   `-Starship` prints "already present - will not be removed" although the
-   manifest correctly keeps it as ours.
-3. Delete `C:\Users\pawla\cli_tweaks_cleanup_20261011_224657\` (quarantine
-   of the old install; `cleanup.log` maps every file) — nothing in it is
-   needed now that the new install works.
-
----
-
-## 3. After the macOS pass (2026-12-21)
+## 2. After the macOS pass (2026-12-21)
 
 _macOS was installed for real on 2026-12-21 and looked fine at first glance.
 Left over:_
@@ -98,6 +76,8 @@ Left over:_
      sent as Ctrl+Enter, see CLAUDE.md).
 5. **SSH reminder, the other machines.** `docs/SSH.md` + `ssh_reminder` were
    added on the Mac. Ubuntu's copy (in `scripts/common.sh`, called at the end
-   of `install.sh`) is untested there; `windows/install.ps1` has no reminder
-   yet. And apply docs/SSH.md by hand on the Windows box (the Ubuntu machines
-   reportedly have it already).
+   of `install.sh`) is untested there. `windows/install.ps1` now prints one too
+   (`Show-SshReminder`, added 2026-12-31; parses under 5.1 + 7, and `ssh -G` on
+   this box reports `ServerAliveInterval 0` so it would fire) — but it has not
+   yet run inside a real end-to-end `install.ps1`. And apply docs/SSH.md by
+   hand on the Windows box (the Ubuntu machines reportedly have it already).
